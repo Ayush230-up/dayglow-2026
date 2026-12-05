@@ -1,0 +1,3786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayGlow — 2026 Personal Archive</title>
+  <meta name="description" content="DayGlow 2026 Personal Archive — Every day of 2026, measured in stillness." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, DM Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DAYGLOW 2026 — SWISS-EDITORIAL ARCHITECTURAL SYSTEM
+       Strict Palette: #09090B | #C9A46A | #A8645B | #F2EFE9 | #8A8680
+    ========================================================= */
+    :root {
+      --bg-canvas: #09090B;
+      --bg-surface: #121215;
+      --glass-fill: rgba(18, 18, 22, 0.68);
+      --glass-fill-elevated: rgba(24, 24, 29, 0.78);
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --specular-rim: rgba(255, 255, 255, 0.14);
+
+      --ink-primary: #F2EFE9;
+      --ink-secondary: #8A8680;
+      --ink-muted: #5C5954;
+
+      --accent-best: #C9A46A;
+      --accent-best-soft: rgba(201, 164, 106, 0.14);
+      --accent-best-border: rgba(201, 164, 106, 0.52);
+
+      --accent-worst: #A8645B;
+      --accent-worst-soft: rgba(168, 100, 91, 0.15);
+      --accent-worst-border: rgba(168, 100, 91, 0.52);
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1320px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    ::selection {
+      background: rgba(201, 164, 106, 0.28);
+      color: var(--ink-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* =========================================================
+       AMBIENT ARCHITECTURAL MESH + 3D CANVAS + FILM GRAIN
+    ========================================================= */
+    .mesh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mesh-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.52;
+      will-change: transform;
+    }
+
+    .mesh-blob-1 {
+      width: 52vw;
+      height: 52vw;
+      max-width: 740px;
+      max-height: 740px;
+      top: -14%;
+      left: -8%;
+      background: radial-gradient(circle, #2A2118 0%, transparent 72%);
+      animation: meshDriftA 26s ease-in-out infinite alternate;
+    }
+
+    .mesh-blob-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 680px;
+      max-height: 680px;
+      top: 32%;
+      right: -12%;
+      background: radial-gradient(circle, #1B1714 0%, transparent 72%);
+      animation: meshDriftB 32s ease-in-out infinite alternate;
+    }
+
+    .mesh-blob-3 {
+      width: 56vw;
+      height: 46vw;
+      max-width: 780px;
+      max-height: 620px;
+      bottom: -16%;
+      left: 20%;
+      background: radial-gradient(circle, #16181D 0%, transparent 72%);
+      animation: meshDriftC 29s ease-in-out infinite alternate;
+    }
+
+    @keyframes meshDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(5vw, 4vh, 0) scale(1.08); }
+    }
+    @keyframes meshDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-5vw, -5vh, 0) scale(1.06); }
+    }
+    @keyframes meshDriftC {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(4vw, -4vh, 0) scale(1.05); }
+    }
+
+    #bg-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    #film-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0.04;
+      mix-blend-mode: overlay;
+    }
+
+    /* =========================================================
+       PRECISION DESKTOP CURSOR RETICLE (POINTER-EVENTS: NONE)
+    ========================================================= */
+    #arch-reticle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 95;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      will-change: transform;
+    }
+
+    #arch-reticle.is-visible {
+      opacity: 1;
+    }
+
+    .reticle-ring {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      margin: -14px 0 0 -14px;
+      border: 1px solid rgba(242, 239, 233, 0.34);
+      border-radius: 50%;
+      transition: width 0.24s var(--ease-out), height 0.24s var(--ease-out), margin 0.24s var(--ease-out), border-radius 0.24s var(--ease-out), border-color 0.24s ease;
+    }
+
+    .reticle-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+      border-radius: 50%;
+      background: var(--accent-best);
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .reticle-label {
+      position: absolute;
+      left: 22px;
+      top: -6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-best);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    #arch-reticle.is-hover .reticle-ring {
+      width: 40px;
+      height: 40px;
+      margin: -20px 0 0 -20px;
+      border-radius: 4px;
+      border-color: var(--accent-best-border);
+    }
+
+    #arch-reticle.is-hover .reticle-dot {
+      transform: scale(1.35);
+    }
+
+    #arch-reticle.has-label .reticle-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #arch-reticle { display: none !important; }
+    }
+
+    /* =========================================================
+       STICKY MINIMAL NAVBAR + 1PX OCHRE SCROLL PROGRESS BAR
+    ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--accent-best);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+    }
+
+    #scroll-progress {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      height: 1px;
+      width: 0%;
+      background: var(--accent-best);
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       FIXED RIGHT-EDGE SCROLL TELEMETRY RAIL (00 - 04)
+    ========================================================= */
+    .telemetry-rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 6px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .rail-item {
+      background: none;
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .rail-item:hover,
+    .rail-item.is-active {
+      color: var(--accent-best);
+      transform: scale(1.14);
+    }
+
+    .rail-track {
+      width: 1px;
+      height: 44px;
+      background: var(--border-hairline);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rail-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: var(--accent-best);
+    }
+
+    @media (max-width: 1200px) {
+      .telemetry-rail { display: none; }
+    }
+
+    /* =========================================================
+       LIQUID FROSTED GLASS SURFACE CARDS & HAIRLINE SPOTLIGHTS
+    ========================================================= */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 88px 28px;
+    }
+
+    .surface-card {
+      position: relative;
+      background: var(--glass-fill);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      box-shadow: inset 0 1px 0 var(--specular-rim);
+      isolation: isolate;
+      transition: border-color 0.28s ease, transform 0.35s var(--ease-out);
+    }
+
+    .surface-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        260px circle at var(--mx, -400px) var(--my, -400px),
+        rgba(201, 164, 106, 0.42),
+        transparent 65%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    .surface-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-pad {
+      padding: 28px;
+    }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-best);
+      background: var(--accent-best);
+      color: #09090B;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #D6B27A;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-hairline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .btn-hairline:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .btn-hairline:active {
+      transform: scale(0.98);
+    }
+
+    .btn-hairline.is-active {
+      border-color: var(--accent-best-border);
+      background: var(--accent-best-soft);
+      color: var(--accent-best);
+    }
+
+    /* =========================================================
+       SECTION HEADERS & SCROLL REVEALS (NON-BLOCKING)
+    ========================================================= */
+    .section-header {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 22px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .section-header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: -30%;
+      width: 30%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-best), transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .section-header.is-sweeping::after {
+      animation: dividerSweep 1.15s var(--ease-out) forwards;
+    }
+
+    @keyframes dividerSweep {
+      0% { left: -30%; opacity: 0.95; }
+      100% { left: 105%; opacity: 0; }
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-best);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink-primary);
+    }
+
+    .section-sub {
+      max-width: 420px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .reveal-block {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+
+    .reveal-block.is-pending {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    /* =========================================================
+       SECTION 00 — HERO & 365-DAY ORBITAL CHRONO-DIAL
+    ========================================================= */
+    .hero-section {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 44px;
+      padding-bottom: 0;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      width: 100%;
+      margin: auto;
+      padding: 24px 28px 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      color: var(--ink-primary);
+      margin-bottom: 22px;
+    }
+
+    .hero-sub {
+      max-width: 520px;
+      font-size: clamp(15px, 1.25vw, 17px);
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .kpi-value.is-best { color: var(--accent-best); }
+    .kpi-value.is-worst { color: var(--accent-worst); }
+
+    .chrono-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chrono-svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+    }
+
+    /* Dual-Track Kinetic Editorial Marquee Ribbon */
+    .marquee-shell {
+      width: 100%;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(12, 12, 15, 0.65);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      will-change: transform;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .marquee-track span {
+      padding-right: 36px;
+    }
+
+    .marquee-track .sep {
+      color: var(--accent-best);
+      padding-right: 36px;
+    }
+
+    /* =========================================================
+       SECTION 01 — DAILY LEDGER (7-COL CALENDAR + 5-COL STUDIO)
+    ========================================================= */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .ledger-cal {
+      grid-column: span 7;
+    }
+
+    .ledger-studio {
+      grid-column: span 5;
+    }
+
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .month-select {
+      background: var(--glass-fill-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .month-select:focus {
+      border-color: var(--accent-best-border);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 4px 0;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cal-empty {
+      aspect-ratio: 1.12 / 1;
+    }
+
+    .cal-tile {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1.12 / 1;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--ink-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .cal-tile:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .cal-tile:active {
+      transform: scale(0.95);
+    }
+
+    .cal-tile.is-best {
+      background: var(--accent-best-soft);
+      border-color: var(--accent-best-border);
+      color: var(--accent-best);
+    }
+
+    .cal-tile.is-worst {
+      background: var(--accent-worst-soft);
+      border-color: var(--accent-worst-border);
+      color: var(--accent-worst);
+    }
+
+    /* Crisp Corner Brackets on Selected Date */
+    .cal-tile.is-selected {
+      box-shadow: inset 0 0 0 1px rgba(242, 239, 233, 0.55);
+    }
+
+    .cal-tile.is-selected::before,
+    .cal-tile.is-selected::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-color: var(--ink-primary);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .cal-tile.is-selected::before {
+      top: 3px;
+      left: 3px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .cal-tile.is-selected::after {
+      bottom: 3px;
+      right: 3px;
+      border-width: 0 1px 1px 0;
+    }
+
+    .cal-note-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.85;
+    }
+
+    .tile-shockwave {
+      position: absolute;
+      inset: 4px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-best);
+      pointer-events: none;
+      animation: tileShock 0.48s var(--ease-out) forwards;
+    }
+
+    .tile-shockwave.is-worst {
+      border-color: var(--accent-worst);
+    }
+
+    @keyframes tileShock {
+      0% { transform: scale(0.45); opacity: 0.92; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    /* Pure Typographic Memory Studio */
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .status-pill {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.02);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .status-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .status-pill.is-best-active {
+      background: var(--accent-best-soft);
+      border-color: var(--accent-best-border);
+      color: var(--accent-best);
+    }
+
+    .status-pill.is-worst-active {
+      background: var(--accent-worst-soft);
+      border-color: var(--accent-worst-border);
+      color: var(--accent-worst);
+    }
+
+    .status-pill.is-clear-active {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .note-area {
+      width: 100%;
+      min-height: 152px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(9, 9, 11, 0.55);
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .note-area:focus {
+      border-color: var(--accent-best-border);
+    }
+
+    .note-area::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .month-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .mini-stat {
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      background: rgba(9, 9, 11, 0.42);
+    }
+
+    .mini-stat-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       SECTION 02 — CHRONICLE & CADENCE
+    ========================================================= */
+    .chronicle-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feed-item {
+      display: grid;
+      grid-template-columns: 82px 86px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(9, 9, 11, 0.45);
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .feed-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .feed-item.is-anim-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .feed-badge {
+      display: inline-flex;
+      justify-content: center;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .feed-badge.is-best {
+      background: var(--accent-best-soft);
+      color: var(--accent-best);
+      border: 1px solid var(--accent-best-border);
+    }
+
+    .feed-badge.is-worst {
+      background: var(--accent-worst-soft);
+      color: var(--accent-worst);
+      border: 1px solid var(--accent-worst-border);
+    }
+
+    .cadence-wave-box {
+      margin: 18px 0;
+      padding: 12px 14px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      background: rgba(9, 9, 11, 0.5);
+    }
+
+    .switch-btn {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink-secondary);
+      transition: transform 0.22s var(--ease-out), background-color 0.2s ease;
+    }
+
+    .switch-btn.is-on {
+      background: var(--accent-best-soft);
+      border-color: var(--accent-best-border);
+    }
+
+    .switch-btn.is-on::after {
+      transform: translateX(20px);
+      background: var(--accent-best);
+    }
+
+    /* =========================================================
+       SECTION 03 — ANNUAL ARCHIVE BENTO (4 CARDS)
+    ========================================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .bento-split { grid-column: span 4; }
+    .bento-rhythm { grid-column: span 8; }
+    .bento-memory { grid-column: span 7; }
+    .bento-specimen { grid-column: span 5; }
+
+    .rhythm-chart-wrap {
+      position: relative;
+      height: 196px;
+      margin-top: 22px;
+      padding-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .rhythm-svg {
+      position: absolute;
+      inset: 0 0 26px 0;
+      width: 100%;
+      height: calc(100% - 26px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .rhythm-crosshair {
+      position: absolute;
+      top: 0;
+      bottom: 26px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--accent-best), transparent);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+      z-index: 4;
+    }
+
+    .rhythm-tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateX(-50%);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-best-border);
+      background: rgba(9, 9, 11, 0.92);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      z-index: 5;
+    }
+
+    .rhythm-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rhythm-bars {
+      width: 100%;
+      height: 130px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .r-bar {
+      width: 42%;
+      border-radius: 3px 3px 0 0;
+      min-height: 2px;
+      transition: height 0.55s var(--ease-out);
+    }
+
+    .r-bar.is-best { background: var(--accent-best); opacity: 0.88; }
+    .r-bar.is-worst { background: var(--accent-worst); opacity: 0.78; }
+
+    .rhythm-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* Core Memory Periodic Diagonal Sheen Sweep */
+    .core-sheen {
+      overflow: hidden;
+    }
+
+    .core-sheen::after {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 48%;
+      height: 220%;
+      background: linear-gradient(115deg, transparent 20%, rgba(201, 164, 106, 0.09) 50%, transparent 80%);
+      transform: rotate(12deg);
+      pointer-events: none;
+      animation: periodicSheen 7.5s var(--ease-out) infinite;
+      z-index: 1;
+    }
+
+    @keyframes periodicSheen {
+      0%, 62% { left: -80%; opacity: 0; }
+      68% { opacity: 1; }
+      100% { left: 145%; opacity: 0; }
+    }
+
+    .specimen-box {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--ink-secondary);
+      background: rgba(9, 9, 11, 0.55);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 16px 18px;
+      white-space: pre-wrap;
+      margin: 18px 0;
+    }
+
+    /* =========================================================
+       SECTION 04 — CONTINUITY FOOTER & ACCOUNT MODAL
+    ========================================================= */
+    .continuity-card {
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .continuity-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 5, 7, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      padding: 30px;
+    }
+
+    /* Status Toast */
+    #toast-pill {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-best-border);
+      background: rgba(14, 14, 18, 0.92);
+      backdrop-filter: blur(16px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    #toast-pill.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes pulseNode {
+      0%, 100% { r: 4; opacity: 0.95; }
+      50% { r: 7.5; opacity: 0.35; }
+    }
+
+    .peak-pulse {
+      animation: pulseNode 2.2s ease-in-out infinite;
+    }
+
+    /* =========================================================
+       DIRECT SIGN-IN VIEW & APP SHELL TRANSITION
+    ========================================================= */
+    body.is-signin-open {
+      overflow: hidden;
+    }
+
+    #signin-view {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(9, 9, 11, 0.42);
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out), visibility 0.45s ease;
+    }
+
+    #signin-view.is-hidden {
+      opacity: 0;
+      transform: scale(0.985);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .signin-card {
+      width: 100%;
+      max-width: 448px;
+      padding: 34px 32px;
+    }
+
+    .signin-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .live-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-best-border);
+      background: var(--accent-best-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-best);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-best);
+      animation: pulseLiveDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseLiveDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .signin-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .signin-divider::before,
+    .signin-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-hairline);
+    }
+
+    .signin-input {
+      width: 100%;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(9, 9, 11, 0.58);
+      padding: 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .signin-input:focus {
+      border-color: var(--accent-best-border);
+    }
+
+    .signin-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .signin-step {
+      display: block;
+    }
+
+    .signin-step.is-hidden {
+      display: none;
+    }
+
+    .hp-trap {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .human-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(9, 9, 11, 0.52);
+      cursor: pointer;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .human-check:hover {
+      border-color: var(--border-strong);
+    }
+
+    .human-check.is-verified {
+      border-color: var(--accent-best-border);
+      background: var(--accent-best-soft);
+    }
+
+    .human-check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .human-check.is-verified .human-check-box {
+      border-color: var(--accent-best);
+      background: var(--accent-best);
+      color: #09090B;
+    }
+
+    .signin-error {
+      display: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-worst-border);
+      background: var(--accent-worst-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: #E2A39B;
+    }
+
+    .signin-error.is-visible {
+      display: block;
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0 14px;
+    }
+
+    .otp-box {
+      width: 100%;
+      height: 48px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 500;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(9, 9, 11, 0.65);
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .otp-box:focus {
+      border-color: var(--accent-best);
+      background: rgba(201, 164, 106, 0.08);
+    }
+
+    .inbox-preview {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--accent-best-border);
+      background: rgba(201, 164, 106, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-best-border);
+      background: var(--accent-best-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-best);
+    }
+
+    .profile-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .empty-state-box {
+      padding: 26px 20px;
+      border: 1px dashed var(--border-hairline);
+      border-radius: 10px;
+      background: rgba(9, 9, 11, 0.36);
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    #app-shell {
+      opacity: 1;
+      transition: opacity 0.45s var(--ease-out);
+    }
+
+    #app-shell.is-hidden {
+      display: none;
+      opacity: 0;
+    }
+
+    /* =========================================================
+       MARK TODAY HERO MODULE & CALENDAR TODAY INDICATOR
+    ========================================================= */
+    .mark-today-card {
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .mark-today-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .today-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .today-badge.is-best {
+      border-color: var(--accent-best-border);
+      background: var(--accent-best-soft);
+      color: var(--accent-best);
+    }
+
+    .today-badge.is-worst {
+      border-color: var(--accent-worst-border);
+      background: var(--accent-worst-soft);
+      color: var(--accent-worst);
+    }
+
+    .mark-today-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mark-today-note {
+      width: 100%;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(9, 9, 11, 0.52);
+      padding: 0 13px;
+      font-size: 13px;
+      color: var(--ink-primary);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .mark-today-note:focus {
+      border-color: var(--accent-best-border);
+    }
+
+    .mark-today-note::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .cal-tile.is-today {
+      border-color: var(--accent-best);
+      box-shadow: 0 0 0 1px rgba(201, 164, 106, 0.35);
+    }
+
+    .cal-today-tag {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-best);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+    ========================================================= */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .ledger-cal, .ledger-studio { grid-column: span 12; }
+      .chronicle-grid { grid-template-columns: 1fr; }
+      .bento-split, .bento-rhythm, .bento-memory, .bento-specimen { grid-column: span 12; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .section-wrap { padding: 64px 18px; }
+      .hero-inner { padding: 18px 18px 36px; }
+      .hero-kpis { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .feed-item { grid-template-columns: 72px 76px 1fr; gap: 8px; padding: 11px 12px; }
+      .card-pad { padding: 20px; }
+    }
+  </style>
+</head>
+<body class="is-signin-open">
+
+  <!-- DRIFTING WARM ARCHITECTURAL MESH BLOBS -->
+  <div class="mesh-layer" aria-hidden="true">
+    <div class="mesh-blob mesh-blob-1"></div>
+    <div class="mesh-blob mesh-blob-2"></div>
+    <div class="mesh-blob mesh-blob-3"></div>
+  </div>
+
+  <!-- PROCEDURAL 3D PERSPECTIVE CANVAS (ASTROLABE + SNOW + CRYSTALS + WIND STREAKS) -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- SUBTLE SVG FILM GRAIN OVERLAY (OPACITY 0.04) -->
+  <svg id="film-grain-overlay" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)" />
+  </svg>
+
+  <!-- PRECISION DESKTOP CURSOR RETICLE (POINTER-EVENTS: NONE) -->
+  <div id="arch-reticle" aria-hidden="true">
+    <div class="reticle-ring"></div>
+    <div class="reticle-dot"></div>
+    <span id="reticle-label" class="reticle-label"></span>
+  </div>
+
+  <!-- =========================================================
+       DIRECT SIGN-IN VIEW (MANDATORY EMAIL VERIFICATION + ANTI-BOT)
+  ========================================================= -->
+  <section id="signin-view" aria-label="Sign in to DayGlow">
+    <div class="surface-card signin-card">
+      <div class="signin-meta-row">
+        <div class="brand" style="font-size:11px;">
+          <span class="brand-mark"></span>
+          <span>DAYGLOW / 2026 ARCHIVE</span>
+        </div>
+        <span class="live-date-pill">
+          <span class="live-dot"></span>
+          <span id="signin-live-date">SAT, DEC 05, 2026</span>
+        </span>
+      </div>
+
+      <!-- Step 1: Credentials & Anti-Bot Gate -->
+      <div id="signin-step-main" class="signin-step">
+        <h1 class="font-display" style="font-size:26px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
+          Verified 2026 Archive.
+        </h1>
+        <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55; margin-bottom:18px;">
+          Email verification is required to protect your annual wrap and prevent automated bots.
+        </p>
+
+        <form onsubmit="handleSendVerificationCode(event)" style="display:flex; flex-direction:column; gap:10px;" novalidate>
+          <!-- Hidden Honeypot Bot Trap -->
+          <input type="text" id="hp-website" class="hp-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input type="text" id="signin-fullname" class="signin-input" placeholder="Full Name *" autocomplete="name" required />
+            <input type="text" id="signin-nickname" class="signin-input" placeholder="Nickname (optional)" autocomplete="nickname" />
+          </div>
+          <input type="email" id="signin-email" class="signin-input" placeholder="Email Address *" autocomplete="email" required />
+          <input type="password" id="signin-password" class="signin-input" placeholder="Password (min 6 chars) *" autocomplete="new-password" required />
+
+          <!-- Sleek Swiss-Editorial Human Verification Check -->
+          <button type="button" id="human-check-btn" class="human-check" data-reticle="VERIFY" onclick="triggerHumanCheck()">
+            <span style="display:inline-flex; align-items:center; gap:10px;">
+              <span id="human-check-box" class="human-check-box"></span>
+              <span id="human-check-text" class="font-mono" style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-primary);">Verify you are human</span>
+            </span>
+            <span id="human-check-status" class="font-mono" style="font-size:9.5px; letter-spacing:0.14em; color:var(--ink-muted); text-transform:uppercase;">ANTI-BOT</span>
+          </button>
+
+          <div id="signin-error-step1" class="signin-error"></div>
+
+          <button type="submit" class="btn-primary" data-reticle="OPEN" style="width:100%; margin-top:2px;">
+            Send Verification Code
+          </button>
+        </form>
+
+        <div class="signin-divider">OR PRE-VERIFIED OAUTH</div>
+
+        <button type="button" class="btn-hairline" data-reticle="SYNC" style="width:100%; height:40px; border-color:var(--border-strong);" onclick="openGoogleVerifiedStep()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.35 11.1H12v2.98h5.37c-.23 1.48-1.74 4.34-5.37 4.34-3.23 0-5.87-2.68-5.87-5.98s2.64-5.98 5.87-5.98c1.84 0 3.07.78 3.78 1.46l2.58-2.49C16.7 3.88 14.56 2.9 12 2.9 6.98 2.9 2.9 6.98 2.9 12s4.08 9.1 9.1 9.1c5.25 0 8.73-3.69 8.73-8.89 0-.6-.06-1.05-.15-1.51z"/>
+          </svg>
+          <span>Continue with Google (Pre-Verified)</span>
+        </button>
+      </div>
+
+      <!-- Step 2: Mandatory 6-Digit Email Verification -->
+      <div id="signin-step-otp" class="signin-step is-hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">EMAIL VERIFICATION</span>
+          <button type="button" class="font-mono" style="background:none; border:none; font-size:10px; letter-spacing:0.12em; color:var(--ink-secondary); text-transform:uppercase; cursor:pointer; text-decoration:underline;" onclick="backToMainSignIn()">Change Email</button>
+        </div>
+
+        <h2 class="font-display" style="font-size:24px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
+          Enter 6-digit code
+        </h2>
+        <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55;">
+          We sent a verification code to <strong id="otp-target-email" style="color:var(--ink-primary); font-weight:500;"></strong>.
+        </p>
+
+        <form onsubmit="verifyOTPAndEnter(event)" novalidate>
+          <div class="otp-row" id="otp-inputs">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 1" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 2" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 3" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 4" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 5" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 6" />
+          </div>
+
+          <div id="signin-error-otp" class="signin-error" style="margin-bottom:12px;"></div>
+
+          <button type="submit" class="btn-primary" data-reticle="OPEN" style="width:100%;">
+            Verify &amp; Enter Archive
+          </button>
+        </form>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+          <span class="font-mono" style="font-size:10px; letter-spacing:0.12em; color:var(--ink-muted); text-transform:uppercase;">DID NOT RECEIVE IT?</span>
+          <button type="button" id="resend-otp-btn" class="btn-hairline" style="height:30px; padding:0 12px; font-size:10px;" onclick="resendOTPCode()" disabled>
+            Resend in 30s
+          </button>
+        </div>
+
+        <!-- Simulated Inbox Preview for Local Testing -->
+        <div class="inbox-preview">
+          <div>
+            <span class="font-mono" style="display:block; font-size:9px; letter-spacing:0.16em; color:var(--accent-best); text-transform:uppercase; margin-bottom:2px;">SIMULATED INBOX PREVIEW</span>
+            <span class="font-mono" style="font-size:14px; letter-spacing:0.22em; color:var(--ink-primary);" id="simulated-otp-code">000000</span>
+          </div>
+          <button type="button" class="btn-hairline" style="height:30px; padding:0 10px; font-size:10px; border-color:var(--accent-best-border); color:var(--accent-best);" onclick="autoFillSimulatedOTP()">
+            Copy / Fill
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Google Pre-Verified Profile Confirmation -->
+      <div id="signin-step-google" class="signin-step is-hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <span class="verified-badge">GOOGLE PRE-VERIFIED</span>
+          <button type="button" class="font-mono" style="background:none; border:none; font-size:10px; letter-spacing:0.12em; color:var(--ink-secondary); text-transform:uppercase; cursor:pointer; text-decoration:underline;" onclick="backToMainSignIn()">Back</button>
+        </div>
+
+        <h2 class="font-display" style="font-size:24px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
+          Confirm Google profile
+        </h2>
+        <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55; margin-bottom:18px;">
+          Your Google account is already email-verified. Confirm how you want your name to appear in your 2026 Wrap.
+        </p>
+
+        <form onsubmit="completeGoogleVerifiedSignIn(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="text" id="google-fullname" class="signin-input" placeholder="Full Name *" required />
+          <input type="text" id="google-nickname" class="signin-input" placeholder="Nickname (optional)" />
+          <input type="email" id="google-email" class="signin-input" placeholder="Verified Gmail *" value="archive.user@gmail.com" required />
+          <button type="submit" class="btn-primary" data-reticle="OPEN" style="width:100%; margin-top:4px;">
+            Enter Verified Archive
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN 5-SECTION DAYGLOW APPLICATION SHELL
+  ========================================================= -->
+  <div id="app-shell" class="is-hidden">
+
+  <!-- STICKY MINIMAL NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" data-reticle="TOP">
+        <span class="brand-mark"></span>
+        <span>DAYGLOW / 2026</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#ledger" class="nav-link" data-reticle="OPEN">01 Ledger</a>
+        <a href="#chronicle" class="nav-link" data-reticle="OPEN">02 Chronicle</a>
+        <a href="#archive" class="nav-link" data-reticle="OPEN">03 Archive</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="btn-hairline" data-reticle="SYNC" onclick="openAccountModal()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="nav-account-label">Account</span>
+          <span class="verified-badge" style="margin-left:2px;">VERIFIED</span>
+        </button>
+        <button type="button" class="btn-hairline" data-reticle="EXIT" onclick="signOutToView()">Sign Out</button>
+      </div>
+    </div>
+    <div id="scroll-progress"></div>
+  </header>
+
+  <!-- FIXED RIGHT-EDGE SCROLL TELEMETRY RAIL (00 - 04) -->
+  <aside class="telemetry-rail" aria-label="Section Telemetry">
+    <button type="button" class="rail-item is-active" data-target="#hero" onclick="scrollToSection('#hero')">00</button>
+    <button type="button" class="rail-item" data-target="#ledger" onclick="scrollToSection('#ledger')">01</button>
+    <button type="button" class="rail-item" data-target="#chronicle" onclick="scrollToSection('#chronicle')">02</button>
+    <button type="button" class="rail-item" data-target="#archive" onclick="scrollToSection('#archive')">03</button>
+    <button type="button" class="rail-item" data-target="#continuity" onclick="scrollToSection('#continuity')">04</button>
+    <div class="rail-track"><div id="rail-fill" class="rail-fill"></div></div>
+  </aside>
+
+  <main>
+    <!-- =========================================================
+         SECTION 00 — HERO
+    ========================================================= -->
+    <section id="hero" class="hero-section">
+      <div class="hero-inner">
+        <div class="hero-grid">
+          <div>
+            <span id="hero-welcome-kicker" class="section-kicker js-scramble" data-text="WELCOME — 2026 PERSONAL ARCHIVE">WELCOME &mdash; 2026 PERSONAL ARCHIVE</span>
+            <h1 id="hero-title-heading" class="hero-title">Every day of 2026, measured in stillness.</h1>
+            <p class="hero-sub">
+              A quiet, one-tap personal ledger for marking your best and worst days across the year, preserving short memories, and distilling 365 days into an architectural annual wrap.
+            </p>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" data-reticle="OPEN" onclick="scrollToSection('#ledger')">Open 2026 Ledger</button>
+              <button type="button" class="btn-hairline" data-reticle="OPEN" style="height:44px; padding:0 20px;" onclick="scrollToSection('#archive')">View Annual Wrap</button>
+            </div>
+
+            <!-- PROMINENT MARK TODAY MODULE (REAL CURRENT DATE + LIVE CLOCK) -->
+            <div class="surface-card mark-today-card">
+              <div class="mark-today-top">
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                    <span class="live-dot"></span>
+                    <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">MARK TODAY &mdash; LIVE DATE</span>
+                  </div>
+                  <div style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;">
+                    <h2 id="mark-today-date" class="font-display" style="font-size:21px; font-weight:500; letter-spacing:-0.02em;">Saturday, Dec 5, 2026</h2>
+                    <span id="mark-today-clock" class="font-mono" style="font-size:12px; color:var(--ink-secondary);">00:00:00</span>
+                  </div>
+                </div>
+                <span id="mark-today-badge" class="today-badge">UNMARKED</span>
+              </div>
+
+              <div class="mark-today-actions">
+                <button type="button" id="today-btn-best" class="status-pill" data-reticle="TAP" onclick="setTodayMood('best')">Best Day</button>
+                <button type="button" id="today-btn-worst" class="status-pill" data-reticle="TAP" onclick="setTodayMood('worst')">Worst Day</button>
+                <button type="button" id="today-btn-clear" class="status-pill" data-reticle="TAP" style="padding:0 14px;" onclick="setTodayMood(null)">Clear</button>
+              </div>
+
+              <input
+                type="text"
+                id="mark-today-note"
+                class="mark-today-note"
+                placeholder="Add a quick note for today..."
+                oninput="onTodayNoteInput()"
+              />
+            </div>
+
+            <div class="hero-kpis">
+              <div class="surface-card kpi-card">
+                <span class="kpi-label">Best Days</span>
+                <div id="kpi-best" class="kpi-value is-best">00</div>
+              </div>
+              <div class="surface-card kpi-card">
+                <span class="kpi-label">Worst Days</span>
+                <div id="kpi-worst" class="kpi-value is-worst">00</div>
+              </div>
+              <div class="surface-card kpi-card">
+                <span class="kpi-label">Peak Month</span>
+                <div id="kpi-peak" class="kpi-value">&mdash;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 365-Day Orbital Chrono-Dial SVG -->
+          <div class="chrono-wrap">
+            <svg class="chrono-svg" viewBox="0 0 340 340" aria-label="365-Day Orbital Chrono-Dial">
+              <g id="chrono-outer-ring" style="transform-origin: 170px 170px;">
+                <circle cx="170" cy="170" r="154" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 7" />
+              </g>
+              <g id="chrono-ticks"></g>
+
+              <!-- Track & Live Best / Worst Ratio Arcs -->
+              <circle cx="170" cy="170" r="118" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="3" />
+              <circle id="dial-arc-worst" cx="170" cy="170" r="118" fill="none" stroke="#A8645B" stroke-width="3.5" stroke-dasharray="741.4" stroke-dashoffset="741.4" transform="rotate(-90 170 170)" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.16,1,0.3,1);" />
+              <circle id="dial-arc-best" cx="170" cy="170" r="118" fill="none" stroke="#C9A46A" stroke-width="3.5" stroke-dasharray="741.4" stroke-dashoffset="741.4" transform="rotate(-90 170 170)" style="transition: stroke-dashoffset 0.7s cubic-bezier(0.16,1,0.3,1);" />
+
+              <!-- Rotating Needle -->
+              <g id="chrono-needle" style="transform-origin: 170px 170px;">
+                <line x1="170" y1="26" x2="170" y2="52" stroke="#C9A46A" stroke-width="1.5" />
+                <circle cx="170" cy="26" r="3" fill="#C9A46A" />
+              </g>
+
+              <circle cx="170" cy="170" r="88" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="12 8" />
+
+              <!-- Center Year Completion Readout -->
+              <text x="170" y="148" text-anchor="middle" fill="#8A8680" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2.2">YEAR COMPLETION</text>
+              <text id="dial-percent" x="170" y="182" text-anchor="middle" fill="#F2EFE9" font-family="Plus Jakarta Sans, sans-serif" font-size="34" font-weight="600">0.0%</text>
+              <text id="dial-logged" x="170" y="204" text-anchor="middle" fill="#C9A46A" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.8">0 / 365 LOGGED</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual-Track Kinetic Editorial Marquee Ribbon -->
+      <div class="marquee-shell" aria-hidden="true">
+        <div id="marquee-track-1" class="marquee-track"></div>
+        <div id="marquee-track-2" class="marquee-track" style="opacity: 0.58;"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 01 — 01 / DAILY LEDGER
+    ========================================================= -->
+    <section id="ledger" class="section-wrap reveal-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker js-scramble" data-text="01 / DAILY LEDGER">01 / DAILY LEDGER</span>
+          <h2 class="section-title">One-Tap 2026 Calendar</h2>
+        </div>
+        <p class="section-sub">
+          Tap any date to cycle Unmarked, Best Day, and Worst Day. Every entry saves immediately to local storage and updates your annual archive live.
+        </p>
+      </div>
+
+      <div class="ledger-grid">
+        <!-- 7-Col Calendar -->
+        <div class="surface-card card-pad ledger-cal">
+          <div class="cal-toolbar">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-hairline" data-reticle="TAP" onclick="changeMonth(-1)">Prev</button>
+              <select id="month-select" class="month-select" aria-label="Select Month 2026" onchange="onMonthSelectChange()"></select>
+              <button type="button" class="btn-hairline" data-reticle="TAP" onclick="changeMonth(1)">Next</button>
+              <button type="button" class="btn-hairline" data-reticle="TAP" style="border-color:var(--accent-best-border); color:var(--accent-best);" onclick="jumpToToday()">Today</button>
+            </div>
+            <div class="font-mono" style="font-size:11px; color:var(--ink-secondary); display:flex; gap:14px; align-items:center;">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:8px; height:8px; border-radius:2px; background:var(--accent-best);"></span>BEST</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:8px; height:8px; border-radius:2px; background:var(--accent-worst);"></span>WORST</span>
+            </div>
+          </div>
+
+          <div class="cal-weekdays">
+            <div class="cal-weekday">Sun</div>
+            <div class="cal-weekday">Mon</div>
+            <div class="cal-weekday">Tue</div>
+            <div class="cal-weekday">Wed</div>
+            <div class="cal-weekday">Thu</div>
+            <div class="cal-weekday">Fri</div>
+            <div class="cal-weekday">Sat</div>
+          </div>
+
+          <div id="cal-days" class="cal-days"></div>
+        </div>
+
+        <!-- 5-Col Pure Typographic Memory Studio -->
+        <div class="surface-card card-pad ledger-studio">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div>
+              <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--ink-secondary); text-transform:uppercase;">Selected Entry</span>
+              <h3 id="studio-date-title" class="font-display" style="font-size:24px; font-weight:500; letter-spacing:-0.02em; margin-top:4px;">December 5, 2026</h3>
+            </div>
+            <button type="button" id="pin-memory-btn" class="btn-hairline" data-reticle="PIN" onclick="togglePinMemory()">Pin Core Memory</button>
+          </div>
+
+          <div class="status-pills">
+            <button type="button" id="pill-best" class="status-pill" data-reticle="TAP" onclick="setSelectedMood('best')">Best</button>
+            <button type="button" id="pill-worst" class="status-pill" data-reticle="TAP" onclick="setSelectedMood('worst')">Worst</button>
+            <button type="button" id="pill-clear" class="status-pill" data-reticle="TAP" onclick="setSelectedMood(null)">Clear</button>
+          </div>
+
+          <label for="studio-note" class="font-mono" style="display:block; font-size:10px; letter-spacing:0.16em; color:var(--ink-secondary); text-transform:uppercase; margin-bottom:8px;">
+            Memory Note (Auto-Saves)
+          </label>
+          <textarea
+            id="studio-note"
+            class="note-area"
+            placeholder="Record a single quiet sentence about this day..."
+            oninput="onNoteInput()"
+          ></textarea>
+
+          <div class="month-stats-row">
+            <div class="mini-stat">
+              <span class="mini-stat-label">Month Best</span>
+              <div id="mstat-best" class="mini-stat-val" style="color:var(--accent-best);">00</div>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Month Worst</span>
+              <div id="mstat-worst" class="mini-stat-val" style="color:var(--accent-worst);">00</div>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Notes</span>
+              <div id="mstat-notes" class="mini-stat-val">00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02 — 02 / CHRONICLE & CADENCE
+    ========================================================= -->
+    <section id="chronicle" class="section-wrap reveal-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker js-scramble" data-text="02 / CHRONICLE & CADENCE">02 / CHRONICLE &amp; CADENCE</span>
+          <h2 class="section-title">Live Activity &amp; Evening Pulse</h2>
+        </div>
+        <button type="button" class="btn-hairline" data-reticle="TAP" onclick="replayFeedSequence()">Replay Sequence</button>
+      </div>
+
+      <div class="chronicle-grid">
+        <!-- Live Activity Chronicle Feed -->
+        <div class="surface-card card-pad">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--ink-secondary); text-transform:uppercase;">Recent Entries</span>
+            <span class="font-mono" style="font-size:10px; letter-spacing:0.14em; color:var(--accent-best); text-transform:uppercase;">LIVE SYNC</span>
+          </div>
+          <div id="chronicle-list" class="feed-list"></div>
+        </div>
+
+        <!-- 21:00 Daily Reminder Pulse Card -->
+        <div class="surface-card card-pad">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <div>
+              <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">Daily Reminder Pulse</span>
+              <h3 class="font-display" style="font-size:21px; font-weight:500; margin-top:4px;">Evening Check-In</h3>
+            </div>
+            <button type="button" id="reminder-toggle" class="switch-btn is-on" aria-label="Toggle Daily Reminder" onclick="toggleReminder()"></button>
+          </div>
+
+          <div class="cadence-wave-box" aria-hidden="true">
+            <svg viewBox="0 0 320 44" style="width:100%; height:44px; display:block;">
+              <path id="cadence-wave-a" d="M 0 22 L 320 22" fill="none" stroke="#C9A46A" stroke-width="1.35" opacity="0.88" />
+              <path id="cadence-wave-b" d="M 0 22 L 320 22" fill="none" stroke="rgba(242,239,233,0.32)" stroke-width="1" />
+            </svg>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+            <div>
+              <span class="font-mono" style="display:block; font-size:9.5px; letter-spacing:0.14em; color:var(--ink-muted); text-transform:uppercase;">Active Date</span>
+              <span id="reminder-today-label" class="font-mono" style="font-size:12px; color:var(--ink-primary);">December 5, 2026</span>
+            </div>
+            <input type="time" id="reminder-time-input" class="month-select" value="21:00" aria-label="Reminder Time" onchange="onReminderTimeChange()" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn-hairline" data-reticle="TAP" style="border-color:var(--accent-best-border); color:var(--accent-best);" onclick="quickMarkToday('best')">Mark Today Best</button>
+            <button type="button" class="btn-hairline" data-reticle="TAP" style="border-color:var(--accent-worst-border); color:var(--accent-worst);" onclick="quickMarkToday('worst')">Mark Today Worst</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 — 03 / ANNUAL ARCHIVE BENTO (4 CARDS)
+    ========================================================= -->
+    <section id="archive" class="section-wrap reveal-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker js-scramble" data-text="03 / ANNUAL ARCHIVE">03 / ANNUAL ARCHIVE</span>
+          <h2 class="section-title">2026 Year Wrap</h2>
+        </div>
+        <p class="section-sub">
+          Every marked day distills automatically into your annual balance, monthly rhythm, pinned core memory, and shareable archive specimen.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Bento 01: The Split (Rotating 60-Tick Compass Donut) -->
+        <div class="surface-card card-pad bento-split">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">01 / The Split</span>
+            <span id="split-total-label" class="font-mono" style="font-size:10px; letter-spacing:0.14em; color:var(--ink-secondary);">00 LOGGED</span>
+          </div>
+
+          <div style="display:flex; justify-content:center; margin:8px 0 14px;">
+            <svg viewBox="0 0 220 220" style="width:196px; height:196px; display:block;" aria-label="Annual Best to Worst Split">
+              <g id="compass-ticks" style="transform-origin:110px 110px;"></g>
+              <circle cx="110" cy="110" r="76" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" />
+              <circle id="donut-worst" cx="110" cy="110" r="76" fill="none" stroke="#A8645B" stroke-width="5" stroke-dasharray="477.5" stroke-dashoffset="477.5" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 0.7s cubic-bezier(0.16,1,0.3,1);" />
+              <circle id="donut-best" cx="110" cy="110" r="76" fill="none" stroke="#C9A46A" stroke-width="5" stroke-dasharray="477.5" stroke-dashoffset="477.5" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 0.7s cubic-bezier(0.16,1,0.3,1);" />
+              <text x="110" y="98" text-anchor="middle" fill="#8A8680" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.8">BEST RATIO</text>
+              <text id="donut-ratio" x="110" y="128" text-anchor="middle" fill="#F2EFE9" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="600">0%</text>
+            </svg>
+          </div>
+
+          <div class="font-mono" style="display:flex; justify-content:space-between; font-size:10.5px; letter-spacing:0.1em; color:var(--ink-secondary); padding-top:12px; border-top:1px solid var(--border-hairline);">
+            <span id="split-best-text" style="color:var(--accent-best);">BEST: 00</span>
+            <span id="split-worst-text" style="color:var(--accent-worst);">WORST: 00</span>
+            <span id="split-open-text">OPEN: 365</span>
+          </div>
+        </div>
+
+        <!-- Bento 02: 12-Month Rhythm & Bezier Trajectory -->
+        <div class="surface-card card-pad bento-rhythm">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">02 / Monthly Rhythm</span>
+              <h3 class="font-display" style="font-size:21px; font-weight:500; margin-top:4px;">12-Month Distribution</h3>
+            </div>
+            <span id="rhythm-peak-label" class="font-mono" style="font-size:11px; letter-spacing:0.14em; color:var(--ink-secondary);">PEAK: &mdash;</span>
+          </div>
+
+          <div id="rhythm-chart-wrap" class="rhythm-chart-wrap">
+            <div id="rhythm-crosshair" class="rhythm-crosshair"></div>
+            <div id="rhythm-tooltip" class="rhythm-tooltip"></div>
+
+            <svg class="rhythm-svg" viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+              <path id="rhythm-bezier-path" d="" fill="none" stroke="rgba(201,164,106,0.58)" stroke-width="1.5" />
+              <circle id="rhythm-peak-ring" cx="0" cy="0" r="6" fill="none" stroke="#C9A46A" stroke-width="1" class="peak-pulse" style="display:none;" />
+              <circle id="rhythm-peak-dot" cx="0" cy="0" r="3" fill="#C9A46A" style="display:none;" />
+              <circle id="rhythm-beacon" cx="0" cy="0" r="3.5" fill="#F2EFE9" />
+            </svg>
+
+            <div id="rhythm-bars-container" style="display:contents;"></div>
+          </div>
+        </div>
+
+        <!-- Bento 03: Pinned Core Memory -->
+        <div class="surface-card card-pad bento-memory core-sheen">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
+            <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">03 / Core Memory</span>
+            <button type="button" class="btn-hairline" data-reticle="OPEN" onclick="jumpToCoreMemory()">Inspect Entry</button>
+          </div>
+
+          <span id="core-memory-date" class="font-mono" style="display:block; font-size:12px; letter-spacing:0.14em; color:var(--ink-secondary); margin-bottom:12px;">&mdash;</span>
+          <blockquote id="core-memory-quote" class="font-display" style="font-size:clamp(20px, 2.2vw, 28px); font-weight:400; letter-spacing:-0.02em; line-height:1.35; color:var(--ink-primary); margin-bottom:22px;">
+            No entries logged yet. Mark today to begin your 2026 archive.
+          </blockquote>
+          <span id="core-memory-status" class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--ink-muted); text-transform:uppercase;">AWAITING FIRST ENTRY</span>
+        </div>
+
+        <!-- Bento 04: Shareable Archive Specimen -->
+        <div class="surface-card card-pad bento-specimen">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+            <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">04 / Archive Specimen</span>
+            <span class="font-mono" style="font-size:10px; letter-spacing:0.14em; color:var(--ink-muted);">PLAIN TEXT</span>
+          </div>
+
+          <pre id="specimen-text" class="specimen-box"></pre>
+
+          <button type="button" class="btn-primary" data-reticle="COPY" style="width:100%;" onclick="copyRecapSpecimen()">
+            Copy 2026 Recap Specimen
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04 — 04 / ACCOUNT CONTINUITY & BACKUP
+    ========================================================= -->
+    <section id="continuity" class="section-wrap reveal-block" style="padding-bottom:112px;">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker js-scramble" data-text="04 / CONTINUITY">04 / CONTINUITY</span>
+          <h2 class="section-title">Profile &amp; Portable Backup</h2>
+        </div>
+        <p id="continuity-profile-summary" class="section-sub">
+          Edit your name or nickname anytime, export your 2026 ledger as JSON, or reset back to zero.
+        </p>
+      </div>
+
+      <div class="surface-card continuity-card">
+        <div style="flex:1; min-width:260px;">
+          <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">Verified Identity</span>
+          <div class="profile-edit-grid">
+            <input type="text" id="edit-fullname" class="signin-input" placeholder="Full Name" />
+            <input type="text" id="edit-nickname" class="signin-input" placeholder="Nickname" />
+          </div>
+          <div style="margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-hairline" data-reticle="SYNC" style="border-color:var(--accent-best-border); color:var(--accent-best);" onclick="saveInlineProfile()">Save Profile</button>
+            <span id="continuity-email-label" class="font-mono" style="font-size:11px; color:var(--ink-secondary);">&mdash;</span>
+            <span class="verified-badge">VERIFIED</span>
+          </div>
+        </div>
+
+        <div class="continuity-actions">
+          <button type="button" class="btn-hairline" data-reticle="SYNC" onclick="exportBackupJSON()">Export JSON</button>
+          <label class="btn-hairline" data-reticle="OPEN" style="cursor:pointer;">
+            <span>Restore JSON</span>
+            <input type="file" id="restore-file-input" accept="application/json" style="display:none;" onchange="restoreBackupJSON(event)" />
+          </label>
+          <button type="button" id="reset-archive-btn" class="btn-hairline" data-reticle="TAP" style="border-color:var(--accent-worst-border); color:var(--accent-worst);" onclick="handleResetArchiveClick()">Reset Archive</button>
+          <button type="button" class="btn-hairline" data-reticle="EXIT" onclick="signOutToView()">Sign Out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  </div><!-- /#app-shell -->
+
+  <!-- ACCOUNT VERIFICATION & SYNC MODAL -->
+  <div id="account-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if(event.target===this) closeAccountModal()">
+    <div class="surface-card modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <span class="verified-badge">EMAIL VERIFIED</span>
+        <button type="button" class="btn-hairline" onclick="closeAccountModal()">Close</button>
+      </div>
+
+      <h3 id="modal-title" class="font-display" style="font-size:24px; font-weight:500; margin-bottom:8px;">Verified Account</h3>
+      <p id="modal-status-copy" style="font-size:13.5px; color:var(--ink-secondary); line-height:1.6; margin-bottom:22px;">
+        Your email is verified and your 2026 ledger is ready for portable JSON backup or cloud sync.
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn-primary" style="width:100%;" onclick="exportBackupJSON(); closeAccountModal();">Download 2026 JSON Backup</button>
+        <button type="button" class="btn-hairline" style="width:100%; height:42px;" onclick="closeAccountModal(); signOutToView();">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS TOAST PILL -->
+  <div id="toast-pill" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================
+       DEVELOPER SITE CONFIG & CLEAN-SLATE 2026 ARCHIVE STORAGE
+    ========================================================= */
+    const SITE_CONFIG = { season: 'winter' };
+    const STORAGE_KEY = 'dayglow_2026_archive_v3';
+    const ACCOUNT_KEY = 'dayglow_2026_account_v3';
+    const NOW_DATE = new Date();
+    const ARCHIVE_YEAR = NOW_DATE.getFullYear();
+    const TODAY_KEY = `${ARCHIVE_YEAR}-${String(NOW_DATE.getMonth() + 1).padStart(2, '0')}-${String(NOW_DATE.getDate()).padStart(2, '0')}`;
+    const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const DAY_SHORT = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const MONTH_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+    /* =========================================================
+       APPLICATION STATE (CLEAN SLATE FOR NEW VERIFIED USERS)
+    ========================================================= */
+    let entries = loadEntries();
+    let account = loadAccount();
+    let currentMonth = NOW_DATE.getMonth();
+    let selectedDate = TODAY_KEY;
+    let reminderEnabled = true;
+    let reminderTime = '21:00';
+    let toastTimer = null;
+    let resetConfirmPending = false;
+    let resetConfirmTimer = null;
+
+    // Anti-Bot & Email OTP Verification State
+    let humanVerified = false;
+    let humanVerifying = false;
+    let pendingAuth = { fullName: '', nickname: '', email: '' };
+    let activeOTPCode = '';
+    let resendSeconds = 0;
+    let resendInterval = null;
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (_) {}
+      return {};
+    }
+
+    function saveEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch (_) {}
+    }
+
+    function loadAccount() {
+      try {
+        const raw = localStorage.getItem(ACCOUNT_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { fullName: '', nickname: '', email: '', provider: '', verified: false, verifiedAt: '' };
+    }
+
+    function saveAccount() {
+      try {
+        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+      } catch (_) {}
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function formatDateLong(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return `${MONTH_NAMES[m - 1]} ${d}, ${y}`;
+    }
+
+    function formatDateShort(key) {
+      const [, m, d] = key.split('-').map(Number);
+      return `${MONTH_SHORT[m - 1]} ${pad2(d)}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-pill');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2300);
+    }
+
+    function scrollToSection(sel) {
+      const target = document.querySelector(sel);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =========================================================
+       MANDATORY EMAIL VERIFICATION & ANTI-BOT GATE
+    ========================================================= */
+    function showStepError(id, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!msg) {
+        el.textContent = '';
+        el.classList.remove('is-visible');
+      } else {
+        el.textContent = msg;
+        el.classList.add('is-visible');
+      }
+    }
+
+    function triggerHumanCheck() {
+      if (humanVerified || humanVerifying) return;
+      humanVerifying = true;
+      const textEl = document.getElementById('human-check-text');
+      const statusEl = document.getElementById('human-check-status');
+      const boxEl = document.getElementById('human-check-box');
+      const btnEl = document.getElementById('human-check-btn');
+
+      if (textEl) textEl.textContent = 'VERIFYING...';
+      if (statusEl) statusEl.textContent = 'CHECKING';
+
+      setTimeout(() => {
+        humanVerifying = false;
+        humanVerified = true;
+        if (btnEl) btnEl.classList.add('is-verified');
+        if (boxEl) boxEl.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+        if (textEl) textEl.textContent = 'HUMAN VERIFIED';
+        if (statusEl) {
+          statusEl.textContent = 'PASSED';
+          statusEl.style.color = 'var(--accent-best)';
+        }
+        showStepError('signin-error-step1', '');
+      }, 400);
+    }
+
+    function resetHumanCheck() {
+      humanVerified = false;
+      humanVerifying = false;
+      const btnEl = document.getElementById('human-check-btn');
+      const boxEl = document.getElementById('human-check-box');
+      const textEl = document.getElementById('human-check-text');
+      const statusEl = document.getElementById('human-check-status');
+      if (btnEl) btnEl.classList.remove('is-verified');
+      if (boxEl) boxEl.innerHTML = '';
+      if (textEl) textEl.textContent = 'Verify you are human';
+      if (statusEl) {
+        statusEl.textContent = 'ANTI-BOT';
+        statusEl.style.color = 'var(--ink-muted)';
+      }
+    }
+
+    function generateOTPCode() {
+      activeOTPCode = String(Math.floor(100000 + Math.random() * 900000));
+      const preview = document.getElementById('simulated-otp-code');
+      if (preview) preview.textContent = activeOTPCode;
+      startResendTimer();
+    }
+
+    function startResendTimer() {
+      clearInterval(resendInterval);
+      resendSeconds = 30;
+      const btn = document.getElementById('resend-otp-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = `Resend in ${resendSeconds}s`;
+      }
+      resendInterval = setInterval(() => {
+        resendSeconds--;
+        if (!btn) return;
+        if (resendSeconds <= 0) {
+          clearInterval(resendInterval);
+          btn.disabled = false;
+          btn.textContent = 'Resend Code';
+        } else {
+          btn.textContent = `Resend in ${resendSeconds}s`;
+        }
+      }, 1000);
+    }
+
+    function handleSendVerificationCode(event) {
+      event.preventDefault();
+      // Honeypot bot check
+      const hp = document.getElementById('hp-website')?.value || '';
+      if (hp.trim().length > 0) {
+        showStepError('signin-error-step1', 'AUTOMATED SUBMISSION BLOCKED.');
+        return;
+      }
+
+      const fullName = document.getElementById('signin-fullname')?.value?.trim() || '';
+      const nickname = document.getElementById('signin-nickname')?.value?.trim() || '';
+      const email = document.getElementById('signin-email')?.value?.trim() || '';
+      const password = document.getElementById('signin-password')?.value || '';
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      if (!fullName) {
+        showStepError('signin-error-step1', 'FULL NAME IS REQUIRED.');
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        showStepError('signin-error-step1', 'ENTER A VALID EMAIL ADDRESS.');
+        return;
+      }
+      if (password.length < 6) {
+        showStepError('signin-error-step1', 'PASSWORD MUST BE AT LEAST 6 CHARACTERS.');
+        return;
+      }
+      if (!humanVerified) {
+        showStepError('signin-error-step1', 'COMPLETE HUMAN VERIFICATION FIRST.');
+        return;
+      }
+
+      showStepError('signin-error-step1', '');
+      pendingAuth = { fullName, nickname: nickname || fullName.split(' ')[0], email };
+      document.getElementById('otp-target-email').textContent = email;
+
+      generateOTPCode();
+      clearOTPInputs();
+      showStepError('signin-error-otp', '');
+
+      document.getElementById('signin-step-main')?.classList.add('is-hidden');
+      document.getElementById('signin-step-google')?.classList.add('is-hidden');
+      document.getElementById('signin-step-otp')?.classList.remove('is-hidden');
+      setTimeout(() => document.querySelector('#otp-inputs .otp-box')?.focus(), 60);
+      showToast('VERIFICATION CODE SENT');
+    }
+
+    function resendOTPCode() {
+      if (resendSeconds > 0) return;
+      generateOTPCode();
+      clearOTPInputs();
+      showStepError('signin-error-otp', '');
+      showToast('FRESH 6-DIGIT CODE GENERATED');
+    }
+
+    function clearOTPInputs() {
+      document.querySelectorAll('#otp-inputs .otp-box').forEach((inp) => { inp.value = ''; });
+    }
+
+    function autoFillSimulatedOTP() {
+      const boxes = document.querySelectorAll('#otp-inputs .otp-box');
+      activeOTPCode.split('').forEach((digit, idx) => {
+        if (boxes[idx]) boxes[idx].value = digit;
+      });
+      showStepError('signin-error-otp', '');
+      if (boxes[5]) boxes[5].focus();
+    }
+
+    function initOTPInputs() {
+      const boxes = Array.from(document.querySelectorAll('#otp-inputs .otp-box'));
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', (e) => {
+          const val = e.target.value.replace(/\D/g, '');
+          e.target.value = val.slice(0, 1);
+          if (e.target.value && idx < boxes.length - 1) {
+            boxes[idx + 1].focus();
+          }
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            boxes[idx - 1].focus();
+          }
+        });
+        box.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          pasted.split('').forEach((ch, i) => {
+            if (boxes[i]) boxes[i].value = ch;
+          });
+          const focusIdx = Math.min(pasted.length, boxes.length - 1);
+          boxes[focusIdx]?.focus();
+        });
+      });
+    }
+
+    function verifyOTPAndEnter(event) {
+      event.preventDefault();
+      const boxes = Array.from(document.querySelectorAll('#otp-inputs .otp-box'));
+      const entered = boxes.map((b) => b.value.trim()).join('');
+      if (entered.length < 6) {
+        showStepError('signin-error-otp', 'ENTER ALL 6 DIGITS FROM YOUR EMAIL.');
+        return;
+      }
+      if (entered !== activeOTPCode) {
+        showStepError('signin-error-otp', 'INCORRECT CODE. CHECK YOUR INBOX OR RESEND.');
+        return;
+      }
+      showStepError('signin-error-otp', '');
+      clearInterval(resendInterval);
+      completeVerifiedSignIn('email', pendingAuth.fullName, pendingAuth.nickname, pendingAuth.email);
+    }
+
+    function openGoogleVerifiedStep() {
+      const preFull = document.getElementById('signin-fullname')?.value?.trim() || account.fullName || '';
+      const preNick = document.getElementById('signin-nickname')?.value?.trim() || account.nickname || '';
+      const preEmail = document.getElementById('signin-email')?.value?.trim() || account.email || 'archive.user@gmail.com';
+      if (document.getElementById('google-fullname')) document.getElementById('google-fullname').value = preFull;
+      if (document.getElementById('google-nickname')) document.getElementById('google-nickname').value = preNick;
+      if (document.getElementById('google-email')) document.getElementById('google-email').value = preEmail;
+
+      document.getElementById('signin-step-main')?.classList.add('is-hidden');
+      document.getElementById('signin-step-otp')?.classList.add('is-hidden');
+      document.getElementById('signin-step-google')?.classList.remove('is-hidden');
+      setTimeout(() => document.getElementById('google-fullname')?.focus(), 60);
+    }
+
+    function completeGoogleVerifiedSignIn(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('google-fullname')?.value?.trim() || '';
+      const nickname = document.getElementById('google-nickname')?.value?.trim() || '';
+      const email = document.getElementById('google-email')?.value?.trim() || '';
+      if (!fullName || !email) return;
+      completeVerifiedSignIn('google', fullName, nickname || fullName.split(' ')[0], email);
+    }
+
+    function completeVerifiedSignIn(provider, fullName, nickname, email) {
+      const cleanFull = fullName.trim();
+      const cleanNick = (nickname || '').trim() || cleanFull.split(' ')[0];
+      account = {
+        fullName: cleanFull,
+        nickname: cleanNick,
+        email: email.trim(),
+        provider,
+        verified: true,
+        verifiedAt: new Date().toISOString()
+      };
+      saveAccount();
+      renderAccountUI();
+      updateAllViews();
+
+      const signin = document.getElementById('signin-view');
+      const shell = document.getElementById('app-shell');
+      if (signin) signin.classList.add('is-hidden');
+      if (shell) shell.classList.remove('is-hidden');
+      document.body.classList.remove('is-signin-open');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      showToast(`EMAIL VERIFIED — WELCOME, ${cleanNick.toUpperCase()}`);
+    }
+
+    function backToMainSignIn() {
+      clearInterval(resendInterval);
+      document.getElementById('signin-step-otp')?.classList.add('is-hidden');
+      document.getElementById('signin-step-google')?.classList.add('is-hidden');
+      document.getElementById('signin-step-main')?.classList.remove('is-hidden');
+      showStepError('signin-error-step1', '');
+      showStepError('signin-error-otp', '');
+    }
+
+    function signOutToView() {
+      backToMainSignIn();
+      resetHumanCheck();
+      clearOTPInputs();
+      const signin = document.getElementById('signin-view');
+      const shell = document.getElementById('app-shell');
+      if (shell) shell.classList.add('is-hidden');
+      if (signin) signin.classList.remove('is-hidden');
+      document.body.classList.add('is-signin-open');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      showToast('SIGNED OUT OF ARCHIVE');
+    }
+
+    function saveInlineProfile() {
+      const fullName = document.getElementById('edit-fullname')?.value?.trim() || '';
+      const nickname = document.getElementById('edit-nickname')?.value?.trim() || '';
+      if (!fullName && !nickname) {
+        showToast('ENTER A NAME OR NICKNAME');
+        return;
+      }
+      account.fullName = fullName || nickname;
+      account.nickname = nickname || fullName.split(' ')[0];
+      saveAccount();
+      renderAccountUI();
+      updateAllViews();
+      showToast(`PROFILE UPDATED — ${account.nickname.toUpperCase()}`);
+    }
+
+    function handleResetArchiveClick() {
+      const btn = document.getElementById('reset-archive-btn');
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        if (btn) btn.textContent = 'Confirm Reset?';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          resetConfirmPending = false;
+          if (btn) btn.textContent = 'Reset Archive';
+        }, 4000);
+        return;
+      }
+      resetConfirmPending = false;
+      clearTimeout(resetConfirmTimer);
+      if (btn) btn.textContent = 'Reset Archive';
+      entries = {};
+      saveEntries();
+      renderCalendar();
+      renderStudio();
+      updateAllViews();
+      showToast('ARCHIVE RESET TO ZERO');
+    }
+
+    function updateLiveDateAndClock() {
+      const now = new Date();
+      const dayShort = DAY_SHORT[now.getDay()];
+      const dayFull = DAY_NAMES[now.getDay()];
+      const monShort = MONTH_SHORT[now.getMonth()];
+      const dateNum = now.getDate();
+      const yearNum = now.getFullYear();
+
+      const signinPill = document.getElementById('signin-live-date');
+      if (signinPill) signinPill.textContent = `${dayShort}, ${monShort} ${pad2(dateNum)}, ${yearNum}`;
+
+      const heroDate = document.getElementById('mark-today-date');
+      if (heroDate) heroDate.textContent = `${dayFull}, ${monShort.charAt(0) + monShort.slice(1).toLowerCase()} ${dateNum}, ${yearNum}`;
+
+      const clockEl = document.getElementById('mark-today-clock');
+      if (clockEl) clockEl.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+
+      const remLabel = document.getElementById('reminder-today-label');
+      if (remLabel) remLabel.textContent = `${MONTH_NAMES[now.getMonth()]} ${dateNum}, ${yearNum}`;
+    }
+
+    function renderMarkTodayCard() {
+      const entry = entries[TODAY_KEY] || { mood: null, note: '', pinned: false };
+      const badge = document.getElementById('mark-today-badge');
+      const noteInput = document.getElementById('mark-today-note');
+
+      if (badge) {
+        badge.classList.remove('is-best', 'is-worst');
+        if (entry.mood === 'best') {
+          badge.textContent = 'BEST DAY';
+          badge.classList.add('is-best');
+        } else if (entry.mood === 'worst') {
+          badge.textContent = 'WORST DAY';
+          badge.classList.add('is-worst');
+        } else {
+          badge.textContent = 'UNMARKED';
+        }
+      }
+
+      document.getElementById('today-btn-best')?.classList.toggle('is-best-active', entry.mood === 'best');
+      document.getElementById('today-btn-worst')?.classList.toggle('is-worst-active', entry.mood === 'worst');
+      document.getElementById('today-btn-clear')?.classList.toggle('is-clear-active', !entry.mood);
+
+      if (noteInput && document.activeElement !== noteInput) {
+        noteInput.value = entry.note || '';
+      }
+    }
+
+    function setTodayMood(mood) {
+      const cur = entries[TODAY_KEY] || { mood: null, note: '', pinned: false };
+      if (!mood && !cur.note?.trim()) {
+        delete entries[TODAY_KEY];
+      } else {
+        entries[TODAY_KEY] = { ...cur, mood };
+      }
+      selectedDate = TODAY_KEY;
+      currentMonth = NOW_DATE.getMonth();
+      const sel = document.getElementById('month-select');
+      if (sel) sel.value = String(currentMonth);
+      saveEntries();
+      renderCalendar();
+      renderStudio();
+      updateAllViews();
+      showToast(`TODAY (${formatDateShort(TODAY_KEY)}) — ${mood ? mood.toUpperCase() + ' DAY' : 'CLEARED'}`);
+    }
+
+    function onTodayNoteInput() {
+      const val = document.getElementById('mark-today-note')?.value || '';
+      const cur = entries[TODAY_KEY] || { mood: null, note: '', pinned: false };
+      if (!cur.mood && !val.trim()) {
+        delete entries[TODAY_KEY];
+      } else {
+        entries[TODAY_KEY] = { ...cur, note: val };
+      }
+      saveEntries();
+      renderCalendar();
+      if (selectedDate === TODAY_KEY) renderStudio();
+      updateAllViews();
+    }
+
+    function jumpToToday() {
+      currentMonth = NOW_DATE.getMonth();
+      selectedDate = TODAY_KEY;
+      const sel = document.getElementById('month-select');
+      if (sel) sel.value = String(currentMonth);
+      renderCalendar();
+      renderStudio();
+      showToast(`JUMPED TO TODAY (${formatDateShort(TODAY_KEY)})`);
+    }
+
+    /* =========================================================
+       METRICS COMPUTATION
+    ========================================================= */
+    function computeMetrics() {
+      let best = 0;
+      let worst = 0;
+      const monthly = Array.from({ length: 12 }, () => ({ best: 0, worst: 0, notes: 0 }));
+      let pinnedKey = null;
+
+      Object.keys(entries).forEach((key) => {
+        const e = entries[key];
+        if (!e) return;
+        const mIdx = Number(key.split('-')[1]) - 1;
+        if (mIdx < 0 || mIdx > 11) return;
+        if (e.mood === 'best') {
+          best++;
+          monthly[mIdx].best++;
+        } else if (e.mood === 'worst') {
+          worst++;
+          monthly[mIdx].worst++;
+        }
+        if (e.note && e.note.trim()) monthly[mIdx].notes++;
+        if (e.pinned) pinnedKey = key;
+      });
+
+      let peakIdx = -1;
+      let peakBest = 0;
+      monthly.forEach((m, idx) => {
+        if (m.best > peakBest) {
+          peakBest = m.best;
+          peakIdx = idx;
+        }
+      });
+
+      if (!pinnedKey) {
+        const keys = Object.keys(entries).sort().reverse();
+        pinnedKey = keys.find((k) => entries[k]?.note?.trim()) || null;
+      }
+
+      return { best, worst, logged: best + worst, monthly, peakIdx, pinnedKey };
+    }
+
+    /* =========================================================
+       CALENDAR & MEMORY STUDIO
+    ========================================================= */
+    function initMonthSelect() {
+      const sel = document.getElementById('month-select');
+      if (!sel) return;
+      sel.innerHTML = MONTH_NAMES.map((name, idx) =>
+        `<option value="${idx}">${name} ${ARCHIVE_YEAR}</option>`
+      ).join('');
+      sel.value = String(currentMonth);
+    }
+
+    function changeMonth(delta) {
+      currentMonth = (currentMonth + delta + 12) % 12;
+      const sel = document.getElementById('month-select');
+      if (sel) sel.value = String(currentMonth);
+      renderCalendar();
+      renderStudio();
+    }
+
+    function onMonthSelectChange() {
+      const sel = document.getElementById('month-select');
+      if (!sel) return;
+      currentMonth = Number(sel.value);
+      renderCalendar();
+      renderStudio();
+    }
+
+    function renderCalendar() {
+      const container = document.getElementById('cal-days');
+      if (!container) return;
+      container.innerHTML = '';
+      const firstDay = new Date(ARCHIVE_YEAR, currentMonth, 1).getDay();
+      const daysInMonth = new Date(ARCHIVE_YEAR, currentMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-empty';
+        container.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${ARCHIVE_YEAR}-${pad2(currentMonth + 1)}-${pad2(d)}`;
+        const entry = entries[key];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-tile';
+        btn.setAttribute('data-reticle', 'TAP');
+        if (entry?.mood === 'best') btn.classList.add('is-best');
+        if (entry?.mood === 'worst') btn.classList.add('is-worst');
+        if (key === TODAY_KEY) btn.classList.add('is-today');
+        if (key === selectedDate) btn.classList.add('is-selected');
+
+        btn.innerHTML = `${key === TODAY_KEY ? '<span class="cal-today-tag" title="Today"></span>' : ''}<span>${d}</span>${entry?.note?.trim() ? '<span class="cal-note-dot"></span>' : ''}`;
+        btn.addEventListener('click', () => handleTileTap(key));
+        container.appendChild(btn);
+      }
+    }
+
+    function handleTileTap(key) {
+      const cur = entries[key] || { mood: null, note: '', pinned: false };
+      let nextMood = 'best';
+      if (cur.mood === 'best') nextMood = 'worst';
+      else if (cur.mood === 'worst') nextMood = null;
+
+      if (!nextMood && !cur.note?.trim()) {
+        delete entries[key];
+      } else {
+        entries[key] = { ...cur, mood: nextMood };
+      }
+
+      selectedDate = key;
+      saveEntries();
+      renderCalendar();
+      renderStudio();
+      updateAllViews();
+
+      // Trigger geometric hairline shockwave pulse on the tapped tile
+      const activeTile = document.querySelector('#cal-days .cal-tile.is-selected');
+      if (activeTile && nextMood) {
+        const wave = document.createElement('span');
+        wave.className = `tile-shockwave ${nextMood === 'worst' ? 'is-worst' : ''}`;
+        activeTile.appendChild(wave);
+        setTimeout(() => wave.remove(), 500);
+      }
+
+      showToast(`${formatDateShort(key)} — ${nextMood ? nextMood.toUpperCase() + ' DAY' : 'UNMARKED'}`);
+    }
+
+    function renderStudio() {
+      const entry = entries[selectedDate] || { mood: null, note: '', pinned: false };
+      const titleEl = document.getElementById('studio-date-title');
+      const noteEl = document.getElementById('studio-note');
+      const pinBtn = document.getElementById('pin-memory-btn');
+
+      if (titleEl) titleEl.textContent = formatDateLong(selectedDate);
+      if (noteEl && document.activeElement !== noteEl) noteEl.value = entry.note || '';
+      if (pinBtn) {
+        pinBtn.classList.toggle('is-active', Boolean(entry.pinned));
+        pinBtn.textContent = entry.pinned ? 'Pinned Core Memory' : 'Pin Core Memory';
+      }
+
+      document.getElementById('pill-best')?.classList.toggle('is-best-active', entry.mood === 'best');
+      document.getElementById('pill-worst')?.classList.toggle('is-worst-active', entry.mood === 'worst');
+      document.getElementById('pill-clear')?.classList.toggle('is-clear-active', !entry.mood);
+
+      const m = computeMetrics().monthly[currentMonth];
+      document.getElementById('mstat-best').textContent = pad2(m.best);
+      document.getElementById('mstat-worst').textContent = pad2(m.worst);
+      document.getElementById('mstat-notes').textContent = pad2(m.notes);
+    }
+
+    function setSelectedMood(mood) {
+      const cur = entries[selectedDate] || { mood: null, note: '', pinned: false };
+      if (!mood && !cur.note?.trim()) {
+        delete entries[selectedDate];
+      } else {
+        entries[selectedDate] = { ...cur, mood };
+      }
+      saveEntries();
+      renderCalendar();
+      renderStudio();
+      updateAllViews();
+      showToast(`${formatDateShort(selectedDate)} — ${mood ? mood.toUpperCase() + ' DAY' : 'CLEARED'}`);
+    }
+
+    function onNoteInput() {
+      const val = document.getElementById('studio-note')?.value || '';
+      const cur = entries[selectedDate] || { mood: null, note: '', pinned: false };
+      if (!cur.mood && !val.trim()) {
+        delete entries[selectedDate];
+      } else {
+        entries[selectedDate] = { ...cur, note: val };
+      }
+      saveEntries();
+      renderCalendar();
+      updateAllViews();
+    }
+
+    function togglePinMemory() {
+      const cur = entries[selectedDate] || { mood: 'best', note: '', pinned: false };
+      const willPin = !cur.pinned;
+      Object.keys(entries).forEach((k) => {
+        if (entries[k]) entries[k].pinned = false;
+      });
+      entries[selectedDate] = { ...cur, pinned: willPin };
+      saveEntries();
+      renderStudio();
+      updateAllViews();
+      showToast(willPin ? `PINNED ${formatDateShort(selectedDate)} AS CORE MEMORY` : 'UNPINNED CORE MEMORY');
+    }
+
+    function jumpToCoreMemory() {
+      const { pinnedKey } = computeMetrics();
+      if (!pinnedKey) return;
+      const mIdx = Number(pinnedKey.split('-')[1]) - 1;
+      currentMonth = mIdx;
+      selectedDate = pinnedKey;
+      const sel = document.getElementById('month-select');
+      if (sel) sel.value = String(currentMonth);
+      renderCalendar();
+      renderStudio();
+      scrollToSection('#ledger');
+    }
+
+    /* =========================================================
+       CHRONICLE FEED & 21:00 REMINDER
+    ========================================================= */
+    function renderChronicleFeed() {
+      const list = document.getElementById('chronicle-list');
+      if (!list) return;
+      const recent = Object.keys(entries)
+        .filter((k) => entries[k]?.mood)
+        .sort()
+        .reverse()
+        .slice(0, 6);
+
+      if (recent.length === 0) {
+        list.innerHTML = `<div class="empty-state-box">No entries logged yet. Mark today to begin your ${ARCHIVE_YEAR} archive.</div>`;
+        return;
+      }
+
+      list.innerHTML = recent.map((k) => {
+        const e = entries[k];
+        const note = e.note?.trim() ? e.note.trim() : 'Marked without note.';
+        return `
+          <div class="feed-item">
+            <span class="font-mono" style="font-size:11px; color:var(--ink-secondary);">${formatDateShort(k)}</span>
+            <span class="feed-badge ${e.mood === 'best' ? 'is-best' : 'is-worst'}">${e.mood}</span>
+            <span style="font-size:13.5px; color:var(--ink-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(note)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function replayFeedSequence() {
+      const items = document.querySelectorAll('#chronicle-list .feed-item');
+      items.forEach((el) => el.classList.add('is-anim-hidden'));
+      items.forEach((el, idx) => {
+        setTimeout(() => el.classList.remove('is-anim-hidden'), 60 + idx * 95);
+      });
+    }
+
+    function toggleReminder() {
+      reminderEnabled = !reminderEnabled;
+      document.getElementById('reminder-toggle')?.classList.toggle('is-on', reminderEnabled);
+      showToast(reminderEnabled ? `DAILY REMINDER ACTIVE AT ${reminderTime}` : 'DAILY REMINDER PAUSED');
+    }
+
+    function onReminderTimeChange() {
+      const val = document.getElementById('reminder-time-input')?.value || '21:00';
+      reminderTime = val;
+      showToast(`REMINDER SCHEDULED FOR ${reminderTime}`);
+    }
+
+    function quickMarkToday(mood) {
+      setTodayMood(mood);
+      replayFeedSequence();
+    }
+
+    /* =========================================================
+       ANNUAL ARCHIVE (HERO DIAL + DONUT + 12-MONTH RHYTHM + SPECIMEN)
+    ========================================================= */
+    function updateAllViews() {
+      const m = computeMetrics();
+      const hasData = m.logged > 0;
+      const displayNick = account.nickname || account.fullName || 'Guest';
+      const displayFull = account.fullName || displayNick;
+
+      // Helper for safe text assignment
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      // Hero KPIs
+      setText('kpi-best', pad2(m.best));
+      setText('kpi-worst', pad2(m.worst));
+      setText('kpi-peak', m.peakIdx >= 0 ? MONTH_SHORT[m.peakIdx] : '—');
+
+      // Hero Orbital Chrono-Dial Arcs (r=118 => C = 741.4)
+      const dialC = 2 * Math.PI * 118;
+      const loggedPct = ((m.logged / 365) * 100).toFixed(1);
+      const bestFrac = hasData ? m.best / m.logged : 0;
+      const worstFrac = hasData ? m.worst / m.logged : 0;
+      setText('dial-percent', `${loggedPct}%`);
+      setText('dial-logged', `${m.logged} / 365 LOGGED`);
+
+      const bestArc = document.getElementById('dial-arc-best');
+      const worstArc = document.getElementById('dial-arc-worst');
+      if (bestArc && worstArc) {
+        const fillSpan = Math.min(0.95, Math.max(hasData ? 0.08 : 0, m.logged / 365));
+        bestArc.style.strokeDashoffset = (dialC * (1 - bestFrac * fillSpan)).toFixed(1);
+        worstArc.style.strokeDashoffset = (dialC * (1 - (bestFrac + worstFrac) * fillSpan)).toFixed(1);
+      }
+
+      // Bento 01: Donut (r=76 => C = 477.5)
+      const donutC = 2 * Math.PI * 76;
+      const bestPct = hasData ? Math.round(bestFrac * 100) : 0;
+      setText('split-total-label', `${pad2(m.logged)} LOGGED`);
+      setText('donut-ratio', `${bestPct}%`);
+      setText('split-best-text', `BEST: ${pad2(m.best)}`);
+      setText('split-worst-text', `WORST: ${pad2(m.worst)}`);
+      setText('split-open-text', `OPEN: ${365 - m.logged}`);
+      const dBest = document.getElementById('donut-best');
+      const dWorst = document.getElementById('donut-worst');
+      if (dBest && dWorst) {
+        dBest.style.strokeDashoffset = (donutC * (1 - bestFrac)).toFixed(1);
+        dWorst.style.strokeDashoffset = (donutC * (1 - (bestFrac + worstFrac))).toFixed(1);
+      }
+
+      // Bento 02: 12-Month Rhythm Bars + Bezier Curve
+      renderRhythmChart(m);
+
+      // Bento 03: Core Memory
+      if (m.pinnedKey && entries[m.pinnedKey]) {
+        const coreEntry = entries[m.pinnedKey];
+        setText('core-memory-date', `${formatDateShort(m.pinnedKey)}, ${ARCHIVE_YEAR}`);
+        setText('core-memory-quote', `“${coreEntry.note?.trim() || 'Quiet milestone preserved in your archive.'}”`);
+        setText('core-memory-status', `${(coreEntry.mood || 'ARCHIVE').toUpperCase()} DAY ARCHIVE`);
+      } else {
+        setText('core-memory-date', '—');
+        setText('core-memory-quote', `No entries logged yet. Mark today to begin your ${ARCHIVE_YEAR} archive.`);
+        setText('core-memory-status', 'AWAITING FIRST ENTRY');
+      }
+
+      // Bento 04: Archive Specimen
+      setText('specimen-text', [
+        `${ARCHIVE_YEAR} PERSONAL ARCHIVE — ${displayFull.toUpperCase()} (${displayNick.toUpperCase()})`,
+        `EDITION     : ${SITE_CONFIG.season.toUpperCase()} ${ARCHIVE_YEAR}`,
+        `BEST DAYS   : ${pad2(m.best)}`,
+        `WORST DAYS  : ${pad2(m.worst)}`,
+        `BEST RATIO  : ${bestPct}%`,
+        `PEAK MONTH  : ${m.peakIdx >= 0 ? MONTH_NAMES[m.peakIdx].toUpperCase() : '—'}`,
+        `CORE MEMORY : ${m.pinnedKey ? `${formatDateShort(m.pinnedKey)}, ${ARCHIVE_YEAR}` : '—'}`
+      ].join('\n'));
+
+      // Chronicle Feed & Mark Today
+      renderChronicleFeed();
+      renderMarkTodayCard();
+    }
+
+    let latestMonthlyData = [];
+
+    function renderRhythmChart(m) {
+      latestMonthlyData = m.monthly;
+      const peakLbl = document.getElementById('rhythm-peak-label');
+      if (peakLbl) {
+        peakLbl.textContent = m.peakIdx >= 0
+          ? `PEAK: ${MONTH_NAMES[m.peakIdx].toUpperCase()}`
+          : 'PEAK: —';
+      }
+
+      const barsWrap = document.getElementById('rhythm-bars-container');
+      if (!barsWrap) return;
+
+      const maxVal = Math.max(4, ...m.monthly.map((x) => Math.max(x.best, x.worst)));
+      barsWrap.innerHTML = m.monthly.map((item, idx) => {
+        const bH = item.best > 0 ? Math.max(6, Math.round((item.best / maxVal) * 100)) : 2;
+        const wH = item.worst > 0 ? Math.max(6, Math.round((item.worst / maxVal) * 100)) : 2;
+        return `
+          <div class="rhythm-col" data-month-idx="${idx}">
+            <div class="rhythm-bars">
+              <div class="r-bar is-best" style="height:${bH}%; opacity:${item.best > 0 ? 0.88 : 0.16};"></div>
+              <div class="r-bar is-worst" style="height:${wH}%; opacity:${item.worst > 0 ? 0.78 : 0.14};"></div>
+            </div>
+            <span class="rhythm-label">${MONTH_SHORT[idx]}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Compute smooth SVG Bezier path over the 12 best-day points
+      const pts = m.monthly.map((item, i) => ({
+        x: (i + 0.5) * (600 / 12),
+        y: 148 - (item.best / maxVal) * 116
+      }));
+
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const xc = ((pts[i].x + pts[i + 1].x) / 2).toFixed(1);
+        const yc = ((pts[i].y + pts[i + 1].y) / 2).toFixed(1);
+        d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}, ${xc} ${yc}`;
+      }
+      const last = pts[pts.length - 1];
+      d += ` T ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+
+      const pathEl = document.getElementById('rhythm-bezier-path');
+      if (pathEl) pathEl.setAttribute('d', d);
+
+      const peakRing = document.getElementById('rhythm-peak-ring');
+      const peakDot = document.getElementById('rhythm-peak-dot');
+      if (m.peakIdx >= 0) {
+        const peakPt = pts[m.peakIdx];
+        peakRing?.setAttribute('cx', peakPt.x.toFixed(1));
+        peakRing?.setAttribute('cy', peakPt.y.toFixed(1));
+        peakDot?.setAttribute('cx', peakPt.x.toFixed(1));
+        peakDot?.setAttribute('cy', peakPt.y.toFixed(1));
+        if (peakRing) peakRing.style.display = '';
+        if (peakDot) peakDot.style.display = '';
+      } else {
+        if (peakRing) peakRing.style.display = 'none';
+        if (peakDot) peakDot.style.display = 'none';
+      }
+    }
+
+    /* =========================================================
+       ACCOUNT MODAL & JSON BACKUP / RESTORE
+    ========================================================= */
+    function openAccountModal() {
+      renderAccountUI();
+      document.getElementById('account-modal')?.classList.add('is-open');
+    }
+
+    function closeAccountModal() {
+      document.getElementById('account-modal')?.classList.remove('is-open');
+    }
+
+    function copyRecapSpecimen() {
+      const text = document.getElementById('specimen-text')?.textContent || '';
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('2026 RECAP COPIED TO CLIPBOARD');
+      } catch (_) {
+        showToast('COPY FAILED');
+      }
+    }
+
+    function exportBackupJSON() {
+      try {
+        const blob = new Blob([JSON.stringify({ version: 2, year: ARCHIVE_YEAR, account, entries }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `dayglow-${ARCHIVE_YEAR}-backup.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`EXPORTED DAYGLOW-${ARCHIVE_YEAR}-BACKUP.JSON`);
+      } catch (_) {
+        showToast('EXPORT FAILED');
+      }
+    }
+
+    function restoreBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const restored = parsed.entries && typeof parsed.entries === 'object' ? parsed.entries : parsed;
+          if (restored && typeof restored === 'object') {
+            entries = restored;
+            saveEntries();
+            renderCalendar();
+            renderStudio();
+            updateAllViews();
+            showToast(`${ARCHIVE_YEAR} ARCHIVE RESTORED`);
+          } else {
+            showToast('INVALID BACKUP FILE');
+          }
+        } catch (_) {
+          showToast('COULD NOT PARSE JSON');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    /* =========================================================
+       ACCOUNT UI & STATIC SVG TICKS / MARQUEE
+    ========================================================= */
+    function renderAccountUI() {
+      const nick = account.nickname || account.fullName || 'Member';
+      const full = account.fullName || nick;
+
+      const navLabel = document.getElementById('nav-account-label');
+      if (navLabel) navLabel.textContent = nick;
+
+      const kicker = document.getElementById('hero-welcome-kicker');
+      if (kicker) {
+        const txt = `WELCOME, ${nick.toUpperCase()} — ${ARCHIVE_YEAR} ARCHIVE`;
+        kicker.dataset.text = txt;
+        kicker.textContent = txt;
+      }
+
+      const heroTitle = document.getElementById('hero-title-heading');
+      if (heroTitle) {
+        heroTitle.textContent = account.nickname || account.fullName
+          ? `${nick}'s ${ARCHIVE_YEAR} Archive.`
+          : `Every day of ${ARCHIVE_YEAR}, measured in stillness.`;
+      }
+
+      const summary = document.getElementById('continuity-profile-summary');
+      if (summary) {
+        summary.textContent = `Signed in as ${full} (${nick}). Edit your name or nickname anytime, export your ${ARCHIVE_YEAR} ledger as JSON, or reset back to zero.`;
+      }
+
+      const emailLbl = document.getElementById('continuity-email-label');
+      if (emailLbl) emailLbl.textContent = account.email || '—';
+
+      const editFull = document.getElementById('edit-fullname');
+      const editNick = document.getElementById('edit-nickname');
+      if (editFull && document.activeElement !== editFull) editFull.value = account.fullName || '';
+      if (editNick && document.activeElement !== editNick) editNick.value = account.nickname || '';
+
+      const copy = document.getElementById('modal-status-copy');
+      if (copy) {
+        copy.textContent = `Verified as ${full} (${account.email || 'Verified Email'}). Your ${ARCHIVE_YEAR} ledger is saved locally and ready for portable JSON export.`;
+      }
+    }
+
+    function initStaticSVGs() {
+      const chronoTicks = document.getElementById('chrono-ticks');
+      if (chronoTicks) {
+        let html = '';
+        for (let i = 0; i < 60; i++) {
+          const deg = i * 6;
+          const major = i % 5 === 0;
+          html += `<line x1="170" y1="${major ? 22 : 28}" x2="170" y2="36" stroke="${major ? 'rgba(201,164,106,0.62)' : 'rgba(255,255,255,0.16)'}" stroke-width="${major ? 1.2 : 0.9}" transform="rotate(${deg} 170 170)" />`;
+        }
+        chronoTicks.innerHTML = html;
+      }
+
+      const compass = document.getElementById('compass-ticks');
+      if (compass) {
+        let html = '';
+        for (let i = 0; i < 60; i++) {
+          const deg = i * 6;
+          const major = i % 5 === 0;
+          html += `<line x1="110" y1="${major ? 10 : 14}" x2="110" y2="20" stroke="${major ? 'rgba(201,164,106,0.55)' : 'rgba(255,255,255,0.16)'}" stroke-width="1" transform="rotate(${deg} 110 110)" />`;
+        }
+        compass.innerHTML = html;
+      }
+
+      const phrase = `<span>DAYGLOW ${ARCHIVE_YEAR}</span><span class="sep">/</span><span>ONE-TAP LEDGER</span><span class="sep">/</span><span>WINTER EDITION</span><span class="sep">/</span><span>365 DAYS IN STILLNESS</span><span class="sep">/</span>`;
+      const t1 = document.getElementById('marquee-track-1');
+      const t2 = document.getElementById('marquee-track-2');
+      if (t1) t1.innerHTML = phrase.repeat(6);
+      if (t2) t2.innerHTML = phrase.repeat(6);
+    }
+
+    /* =========================================================
+       KINETIC TEXT SCRAMBLE, SCROLL TELEMETRY & INTERACTIONS
+    ========================================================= */
+    const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/—';
+
+    function scrambleText(el) {
+      const target = el.dataset.text || el.textContent;
+      const start = performance.now();
+      const duration = 460;
+      function step(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const locked = Math.floor(p * target.length);
+        let out = '';
+        for (let i = 0; i < target.length; i++) {
+          if (i < locked || target[i] === ' ') out += target[i];
+          else out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        }
+        el.textContent = out;
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    let scrollProgress = 0;
+    let scrollVelocity = 0;
+    let lastScrollY = window.scrollY;
+
+    function initObservers() {
+      if (!('IntersectionObserver' in window)) return;
+
+      const io = new IntersectionObserver((obsEntries) => {
+        obsEntries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.remove('is-pending');
+          const hdr = el.querySelector('.section-header');
+          if (hdr) hdr.classList.add('is-sweeping');
+          el.querySelectorAll('.js-scramble').forEach((k) => {
+            if (!k.dataset.scrambled) {
+              k.dataset.scrambled = '1';
+              scrambleText(k);
+            }
+          });
+          io.unobserve(el);
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-block').forEach((sec) => io.observe(sec));
+
+      // Section Telemetry Rail Observer
+      const railIO = new IntersectionObserver((obsEntries) => {
+        obsEntries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          document.querySelectorAll('.rail-item').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.target === id);
+          });
+        });
+      }, { rootMargin: '-40% 0px -45% 0px' });
+
+      ['#hero', '#ledger', '#chronicle', '#archive', '#continuity'].forEach((sel) => {
+        const s = document.querySelector(sel);
+        if (s) railIO.observe(s);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      scrollVelocity = Math.max(-60, Math.min(60, (y - lastScrollY) * 0.6));
+      lastScrollY = y;
+
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress = Math.min(1, Math.max(0, y / maxScroll));
+
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = `${(scrollProgress * 100).toFixed(2)}%`;
+      const railFill = document.getElementById('rail-fill');
+      if (railFill) railFill.style.height = `${(scrollProgress * 100).toFixed(2)}%`;
+    }, { passive: true });
+
+    // Pointer tracking for Reticle, Glass Spotlights, and 3D Parallax
+    const reticleEl = document.getElementById('arch-reticle');
+    const reticleLabelEl = document.getElementById('reticle-label');
+    const pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, nx: 0, ny: 0 };
+    const retPos = { x: pointer.x, y: pointer.y };
+
+    document.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.nx = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.ny = (e.clientY / window.innerHeight) * 2 - 1;
+
+      if (reticleEl && !reticleEl.classList.contains('is-visible')) {
+        reticleEl.classList.add('is-visible');
+      }
+
+      const hoverEl = e.target.closest('button, a, label, .cal-tile, .surface-card');
+      if (reticleEl) {
+        reticleEl.classList.toggle('is-hover', Boolean(hoverEl));
+        const lbl = e.target.closest('[data-reticle]')?.getAttribute('data-reticle') || '';
+        if (reticleLabelEl) reticleLabelEl.textContent = lbl;
+        reticleEl.classList.toggle('has-label', Boolean(lbl));
+      }
+
+      document.querySelectorAll('.surface-card').forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    }, { passive: true });
+
+    // 12-Month Rhythm Hover Scanline Crosshair & Tooltip
+    function initRhythmHover() {
+      const wrap = document.getElementById('rhythm-chart-wrap');
+      const crosshair = document.getElementById('rhythm-crosshair');
+      const tooltip = document.getElementById('rhythm-tooltip');
+      if (!wrap || !crosshair || !tooltip) return;
+
+      wrap.addEventListener('pointermove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        const idx = Math.min(11, Math.max(0, Math.floor((x / rect.width) * 12)));
+        const data = latestMonthlyData[idx] || { best: 0, worst: 0 };
+
+        crosshair.style.left = `${x.toFixed(1)}px`;
+        crosshair.style.opacity = '0.9';
+
+        tooltip.textContent = `${MONTH_SHORT[idx]} — ${data.best} BEST / ${data.worst} WORST`;
+        tooltip.style.left = `${Math.max(76, Math.min(rect.width - 76, x)).toFixed(1)}px`;
+        tooltip.style.opacity = '1';
+      });
+
+      wrap.addEventListener('pointerleave', () => {
+        crosshair.style.opacity = '0';
+        tooltip.style.opacity = '0';
+      });
+    }
+
+    /* =========================================================
+       HIGH-DPI 3D-PROJECTED PROCEDURAL CANVAS ENGINE (ZERO CORS)
+       1. 3D Gyroscopic Astrolabe (3 concentric rings + 6 nodes)
+       2. 320 Depth-Layered Gentle Winter Snowflakes
+       3. 24 Procedural Macro Hexagonal Snow Crystals
+       4. 50 Scroll-Reactive Diagonal Wind-Streak Ribbons
+    ========================================================= */
+    function init3DCanvasEngine() {
+      const canvas = document.getElementById('bg-3d-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // 3D projection helper
+      const FOV = 620;
+      function project(x, y, z) {
+        const depth = FOV + z;
+        if (depth <= 10) return null;
+        const scale = FOV / depth;
+        return { sx: w * 0.5 + x * scale, sy: h * 0.5 + y * scale, scale };
+      }
+
+      // 3D rotation helpers
+      function rotX(p, a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return { x: p.x, y: p.y * c - p.z * s, z: p.y * s + p.z * c };
+      }
+      function rotY(p, a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return { x: p.x * c + p.z * s, y: p.y, z: -p.x * s + p.z * c };
+      }
+      function rotZ(p, a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return { x: p.x * c - p.y * s, y: p.x * s + p.y * c, z: p.z };
+      }
+
+      // 1. Astrolabe rings config
+      const astrolabeRings = [
+        { r: 210, color: 'rgba(242, 239, 233, 0.08)', nodeColor: '#F2EFE9', rx: 0.45, ry: 0.2, rz: 0, sx: 0.12, sy: 0.18, sz: 0.09 },
+        { r: 310, color: 'rgba(201, 164, 106, 0.16)', nodeColor: '#C9A46A', rx: 1.05, ry: -0.4, rz: 0.3, sx: -0.08, sy: 0.14, sz: -0.11 },
+        { r: 420, color: 'rgba(242, 239, 233, 0.06)', nodeColor: '#F2EFE9', rx: -0.5, ry: 0.75, rz: 0.1, sx: 0.06, sy: -0.1, sz: 0.07 }
+      ];
+
+      // 2. 320 Depth-Layered Gentle Winter Snow Particles
+      const snowCount = w < 720 ? 180 : 320;
+      const snow = Array.from({ length: snowCount }, () => ({
+        x: (Math.random() - 0.5) * 1600,
+        y: (Math.random() - 0.5) * 1100,
+        z: -240 + Math.random() * 760,
+        size: 1.1 + Math.random() * 2.6,
+        speed: 14 + Math.random() * 26,
+        phase: Math.random() * Math.PI * 2,
+        ochre: Math.random() < 0.16
+      }));
+
+      // 3. 24 Procedural Macro Hexagonal Snow Crystals
+      const crystals = Array.from({ length: 24 }, () => ({
+        x: (Math.random() - 0.5) * 1500,
+        y: (Math.random() - 0.5) * 1000,
+        z: -160 + Math.random() * 640,
+        radius: 10 + Math.random() * 18,
+        angle: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.35,
+        fall: 7 + Math.random() * 12,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      // 4. 50 Diagonal Wind-Streak Ribbons
+      const streaks = Array.from({ length: 50 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        len: 28 + Math.random() * 68,
+        speed: 22 + Math.random() * 44,
+        ochre: Math.random() < 0.25,
+        alpha: 0.06 + Math.random() * 0.09
+      }));
+
+      function drawHexCrystal(cx, cy, r, rot, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.strokeStyle = `rgba(242, 239, 233, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3;
+          const ex = Math.cos(a) * r;
+          const ey = Math.sin(a) * r;
+          ctx.moveTo(0, 0);
+          ctx.lineTo(ex, ey);
+          // Dendritic side branches
+          const bx = Math.cos(a) * (r * 0.58);
+          const by = Math.sin(a) * (r * 0.58);
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a + 0.65) * (r * 0.28), by + Math.sin(a + 0.65) * (r * 0.28));
+          ctx.moveTo(bx, by);
+          ctx.lineTo(bx + Math.cos(a - 0.65) * (r * 0.28), by + Math.sin(a - 0.65) * (r * 0.28));
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      let smoothNX = 0;
+      let smoothNY = 0;
+      let lastTime = performance.now();
+      let marquee1 = 0;
+      let marquee2 = 0;
+      let dialAngle = 0;
+      let compassAngle = 0;
+      let beaconT = 0;
+      let wavePhase = 0;
+
+      function frame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const t = now * 0.001;
+
+        smoothNX += (pointer.nx - smoothNX) * 0.05;
+        smoothNY += (pointer.ny - smoothNY) * 0.05;
+        scrollVelocity *= 0.92;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // --- A. 3D Gyroscopic Astrolabe ---
+        const astroZ = 220 + scrollProgress * 180;
+        const camRX = smoothNY * 0.24 + scrollProgress * 0.45;
+        const camRY = smoothNX * 0.3;
+
+        astrolabeRings.forEach((ring) => {
+          const ax = ring.rx + t * ring.sx + camRX;
+          const ay = ring.ry + t * ring.sy + camRY;
+          const az = ring.rz + t * ring.sz;
+
+          ctx.beginPath();
+          ctx.strokeStyle = ring.color;
+          ctx.lineWidth = 1;
+          const segs = 72;
+          for (let i = 0; i <= segs; i++) {
+            const th = (i / segs) * Math.PI * 2;
+            let p = { x: Math.cos(th) * ring.r, y: Math.sin(th) * ring.r, z: 0 };
+            p = rotZ(rotY(rotX(p, ax), ay), az);
+            const pr = project(p.x, p.y, p.z + astroZ);
+            if (!pr) continue;
+            if (i === 0) ctx.moveTo(pr.sx, pr.sy);
+            else ctx.lineTo(pr.sx, pr.sy);
+          }
+          ctx.stroke();
+
+          // 2 glowing orbiting nodes per ring (6 total)
+          for (let n = 0; n < 2; n++) {
+            const th = t * 0.35 + n * Math.PI;
+            let p = { x: Math.cos(th) * ring.r, y: Math.sin(th) * ring.r, z: 0 };
+            p = rotZ(rotY(rotX(p, ax), ay), az);
+            const pr = project(p.x, p.y, p.z + astroZ);
+            if (pr) {
+              ctx.beginPath();
+              ctx.fillStyle = ring.nodeColor;
+              ctx.globalAlpha = 0.65;
+              ctx.arc(pr.sx, pr.sy, Math.max(1.8, 3.2 * pr.scale), 0, Math.PI * 2);
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            }
+          }
+        });
+
+        // --- B. 50 Diagonal Wind-Streak Ribbons ---
+        const stretch = 1 + Math.min(Math.abs(scrollVelocity) * 0.08, 2.2);
+        for (let i = 0; i < streaks.length; i++) {
+          const s = streaks[i];
+          s.x += s.speed * dt * (1 + stretch * 0.35);
+          s.y += s.speed * dt * 0.28;
+          if (s.x > w + 90) s.x = -90;
+          if (s.y > h + 90) s.y = -90;
+
+          const l = s.len * stretch;
+          ctx.beginPath();
+          ctx.strokeStyle = s.ochre
+            ? `rgba(201, 164, 106, ${s.alpha.toFixed(3)})`
+            : `rgba(211, 213, 219, ${s.alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + l, s.y + l * 0.28);
+          ctx.stroke();
+        }
+
+        // --- C. Gentle Winter Snowfall (with Z-axis scroll warp) ---
+        const warp = Math.abs(scrollVelocity) * 2.2;
+        for (let i = 0; i < snow.length; i++) {
+          const f = snow[i];
+          f.y += f.speed * dt;
+          f.x += (Math.sin(t * 0.6 + f.phase) * 14 + smoothNX * 26) * dt;
+          f.z -= warp * dt * 10;
+
+          if (f.y > 560) f.y = -560;
+          if (f.x > 820) f.x = -820;
+          if (f.x < -820) f.x = 820;
+          if (f.z < -240) f.z = 520;
+
+          const pr = project(f.x - smoothNX * 45, f.y - smoothNY * 30, f.z);
+          if (!pr) continue;
+          const r = Math.max(0.6, f.size * pr.scale);
+          const a = Math.min(0.68, Math.max(0.08, pr.scale * 0.48));
+          ctx.beginPath();
+          ctx.fillStyle = f.ochre
+            ? `rgba(201, 164, 106, ${(a * 0.85).toFixed(3)})`
+            : `rgba(242, 239, 233, ${a.toFixed(3)})`;
+          ctx.arc(pr.sx, pr.sy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // --- D. 24 Procedural Macro Hexagonal Snow Crystals ---
+        for (let i = 0; i < crystals.length; i++) {
+          const c = crystals[i];
+          c.y += c.fall * dt;
+          c.angle += c.rotSpeed * dt;
+          c.x += (Math.sin(t * 0.35 + c.phase) * 8 + smoothNX * 16) * dt;
+          if (c.y > 540) c.y = -540;
+
+          const pr = project(c.x - smoothNX * 60, c.y - smoothNY * 40, c.z);
+          if (!pr) continue;
+          const cr = c.radius * pr.scale;
+          if (cr > 2) {
+            drawHexCrystal(pr.sx, pr.sy, cr, c.angle, Math.min(0.24, pr.scale * 0.16));
+          }
+        }
+
+        // --- E. UI Micro-Motion (Marquee, Chrono-Dial, Compass, Beacon, Waveform, Reticle) ---
+        const mSpeed = 0.55 + Math.min(Math.abs(scrollVelocity) * 0.12, 3.2);
+        marquee1 = (marquee1 - mSpeed) % 620;
+        marquee2 = (marquee2 + mSpeed * 0.72) % 620;
+        const mt1 = document.getElementById('marquee-track-1');
+        const mt2 = document.getElementById('marquee-track-2');
+        if (mt1) mt1.style.transform = `translate3d(${marquee1.toFixed(1)}px, 0, 0)`;
+        if (mt2) mt2.style.transform = `translate3d(${(marquee2 - 620).toFixed(1)}px, 0, 0)`;
+
+        dialAngle = (dialAngle + dt * 12) % 360;
+        compassAngle = (compassAngle + dt * 5) % 360;
+        const needle = document.getElementById('chrono-needle');
+        if (needle) needle.style.transform = `rotate(${dialAngle.toFixed(1)}deg)`;
+        const outerRing = document.getElementById('chrono-outer-ring');
+        if (outerRing) outerRing.style.transform = `rotate(${(-dialAngle * 0.4).toFixed(1)}deg)`;
+        const compass = document.getElementById('compass-ticks');
+        if (compass) compass.style.transform = `rotate(${compassAngle.toFixed(1)}deg)`;
+
+        // Traveling Beacon along 12-Month Bezier Curve
+        const bezPath = document.getElementById('rhythm-bezier-path');
+        const beacon = document.getElementById('rhythm-beacon');
+        if (bezPath && beacon && bezPath.getAttribute('d')) {
+          const len = bezPath.getTotalLength();
+          if (len > 0) {
+            beaconT = (beaconT + dt * 0.14) % 1;
+            const pt = bezPath.getPointAtLength(beaconT * len);
+            beacon.setAttribute('cx', pt.x.toFixed(1));
+            beacon.setAttribute('cy', pt.y.toFixed(1));
+          }
+        }
+
+        // Procedural SVG Cadence Waveform
+        wavePhase += dt * 2.8;
+        const waveA = document.getElementById('cadence-wave-a');
+        const waveB = document.getElementById('cadence-wave-b');
+        if (waveA && waveB) {
+          const amp = reminderEnabled ? 11 : 2.5;
+          let dA = 'M 0 22';
+          let dB = 'M 0 22';
+          for (let x = 0; x <= 320; x += 8) {
+            const env = Math.sin((x / 320) * Math.PI);
+            const yA = 22 + Math.sin(x * 0.045 + wavePhase) * amp * env + Math.sin(x * 0.09 - wavePhase * 0.6) * (amp * 0.35) * env;
+            const yB = 22 + Math.cos(x * 0.036 - wavePhase * 0.8) * (amp * 0.8) * env;
+            dA += ` L ${x} ${yA.toFixed(1)}`;
+            dB += ` L ${x} ${yB.toFixed(1)}`;
+          }
+          waveA.setAttribute('d', dA);
+          waveB.setAttribute('d', dB);
+        }
+
+        // Damped-Spring Precision Reticle Follower
+        if (reticleEl) {
+          retPos.x += (pointer.x - retPos.x) * 0.18;
+          retPos.y += (pointer.y - retPos.y) * 0.18;
+          reticleEl.style.transform = `translate3d(${retPos.x.toFixed(1)}px, ${retPos.y.toFixed(1)}px, 0)`;
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    /* =========================================================
+       BOOTSTRAP
+    ========================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      initStaticSVGs();
+      initOTPInputs();
+      initMonthSelect();
+      updateLiveDateAndClock();
+      setInterval(updateLiveDateAndClock, 1000);
+      renderAccountUI();
+      renderCalendar();
+      renderStudio();
+      updateAllViews();
+      initObservers();
+      initRhythmHover();
+      init3DCanvasEngine();
+    });
+  </script>
+</body>
+</html>
