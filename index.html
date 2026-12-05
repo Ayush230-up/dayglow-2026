@@ -1408,6 +1408,41 @@
       display: none;
     }
 
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: rgba(9, 9, 11, 0.55);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      height: 34px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .auth-tab.is-active {
+      background: var(--accent-best-soft);
+      border-color: var(--accent-best-border);
+      color: var(--accent-best);
+    }
+
     .hp-trap {
       position: absolute;
       left: -9999px;
@@ -1690,7 +1725,7 @@
   </div>
 
   <!-- =========================================================
-       DIRECT SIGN-IN VIEW (MANDATORY EMAIL VERIFICATION + ANTI-BOT)
+       DIRECT SIGN-IN VIEW (FIREBASE AUTH + MANDATORY VERIFICATION)
   ========================================================= -->
   <section id="signin-view" aria-label="Sign in to DayGlow">
     <div class="surface-card signin-card">
@@ -1705,120 +1740,128 @@
         </span>
       </div>
 
-      <!-- Step 1: Credentials & Anti-Bot Gate -->
+      <!-- Step 1: Sign In / Create Account Tabs -->
       <div id="signin-step-main" class="signin-step">
-        <h1 class="font-display" style="font-size:26px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
-          Verified 2026 Archive.
-        </h1>
-        <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55; margin-bottom:18px;">
-          Email verification is required to protect your annual wrap and prevent automated bots.
-        </p>
+        <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+          <button type="button" id="tab-btn-signin" class="auth-tab is-active" role="tab" aria-selected="true" onclick="switchAuthTab('signin')">Sign In</button>
+          <button type="button" id="tab-btn-signup" class="auth-tab" role="tab" aria-selected="false" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
 
-        <form onsubmit="handleSendVerificationCode(event)" style="display:flex; flex-direction:column; gap:10px;" novalidate>
-          <!-- Hidden Honeypot Bot Trap -->
-          <input type="text" id="hp-website" class="hp-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <!-- Tab Panel: Sign In -->
+        <div id="tab-panel-signin">
+          <h1 class="font-display" style="font-size:25px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
+            Welcome back.
+          </h1>
+          <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55; margin-bottom:18px;">
+            Sign in with your verified email or Google account to open your 2026 archive.
+          </p>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <input type="text" id="signin-fullname" class="signin-input" placeholder="Full Name *" autocomplete="name" required />
-            <input type="text" id="signin-nickname" class="signin-input" placeholder="Nickname (optional)" autocomplete="nickname" />
-          </div>
-          <input type="email" id="signin-email" class="signin-input" placeholder="Email Address *" autocomplete="email" required />
-          <input type="password" id="signin-password" class="signin-input" placeholder="Password (min 6 chars) *" autocomplete="new-password" required />
+          <form onsubmit="handleEmailSignIn(event)" style="display:flex; flex-direction:column; gap:10px;" novalidate>
+            <input type="email" id="login-email" class="signin-input" placeholder="Email Address *" autocomplete="email" required />
+            <input type="password" id="login-password" class="signin-input" placeholder="Password *" autocomplete="current-password" required />
+            <div id="signin-error-login" class="signin-error"></div>
+            <button type="submit" id="btn-login-submit" class="btn-primary" data-reticle="OPEN" style="width:100%; margin-top:2px;">
+              Sign In to Archive
+            </button>
+          </form>
+        </div>
 
-          <!-- Sleek Swiss-Editorial Human Verification Check -->
-          <button type="button" id="human-check-btn" class="human-check" data-reticle="VERIFY" onclick="triggerHumanCheck()">
-            <span style="display:inline-flex; align-items:center; gap:10px;">
-              <span id="human-check-box" class="human-check-box"></span>
-              <span id="human-check-text" class="font-mono" style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-primary);">Verify you are human</span>
-            </span>
-            <span id="human-check-status" class="font-mono" style="font-size:9.5px; letter-spacing:0.14em; color:var(--ink-muted); text-transform:uppercase;">ANTI-BOT</span>
-          </button>
+        <!-- Tab Panel: Create Account -->
+        <div id="tab-panel-signup" style="display:none;">
+          <h1 class="font-display" style="font-size:25px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
+            Verified 2026 Archive.
+          </h1>
+          <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55; margin-bottom:16px;">
+            Email verification is required to protect your annual wrap and prevent automated bots.
+          </p>
 
-          <div id="signin-error-step1" class="signin-error"></div>
+          <form onsubmit="handleCreateAccount(event)" style="display:flex; flex-direction:column; gap:10px;" novalidate>
+            <!-- Hidden Honeypot Bot Trap -->
+            <input type="text" id="hp-website" class="hp-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-          <button type="submit" class="btn-primary" data-reticle="OPEN" style="width:100%; margin-top:2px;">
-            Send Verification Code
-          </button>
-        </form>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="text" id="signin-fullname" class="signin-input" placeholder="Full Name *" autocomplete="name" required />
+              <input type="text" id="signin-nickname" class="signin-input" placeholder="Nickname (optional)" autocomplete="nickname" />
+            </div>
+            <input type="email" id="signin-email" class="signin-input" placeholder="Email Address *" autocomplete="email" required />
+            <input type="password" id="signin-password" class="signin-input" placeholder="Password (min 6 chars) *" autocomplete="new-password" required />
+
+            <!-- Swiss-Editorial Human Verification Check -->
+            <button type="button" id="human-check-btn" class="human-check" data-reticle="VERIFY" onclick="triggerHumanCheck()">
+              <span style="display:inline-flex; align-items:center; gap:10px;">
+                <span id="human-check-box" class="human-check-box"></span>
+                <span id="human-check-text" class="font-mono" style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-primary);">Verify you are human</span>
+              </span>
+              <span id="human-check-status" class="font-mono" style="font-size:9.5px; letter-spacing:0.14em; color:var(--ink-muted); text-transform:uppercase;">ANTI-BOT</span>
+            </button>
+
+            <div id="signin-error-step1" class="signin-error"></div>
+
+            <button type="submit" id="btn-signup-submit" class="btn-primary" data-reticle="OPEN" style="width:100%; margin-top:2px;">
+              Create Verified Account
+            </button>
+          </form>
+        </div>
 
         <div class="signin-divider">OR PRE-VERIFIED OAUTH</div>
 
-        <button type="button" class="btn-hairline" data-reticle="SYNC" style="width:100%; height:40px; border-color:var(--border-strong);" onclick="openGoogleVerifiedStep()">
+        <button type="button" id="btn-google-signin" class="btn-hairline" data-reticle="SYNC" style="width:100%; height:40px; border-color:var(--border-strong);" onclick="handleGoogleSignIn()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M21.35 11.1H12v2.98h5.37c-.23 1.48-1.74 4.34-5.37 4.34-3.23 0-5.87-2.68-5.87-5.98s2.64-5.98 5.87-5.98c1.84 0 3.07.78 3.78 1.46l2.58-2.49C16.7 3.88 14.56 2.9 12 2.9 6.98 2.9 2.9 6.98 2.9 12s4.08 9.1 9.1 9.1c5.25 0 8.73-3.69 8.73-8.89 0-.6-.06-1.05-.15-1.51z"/>
           </svg>
-          <span>Continue with Google (Pre-Verified)</span>
+          <span>Continue with Google</span>
         </button>
+        <div id="signin-error-google" class="signin-error" style="margin-top:10px;"></div>
       </div>
 
-      <!-- Step 2: Mandatory 6-Digit Email Verification -->
-      <div id="signin-step-otp" class="signin-step is-hidden">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-          <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">EMAIL VERIFICATION</span>
-          <button type="button" class="font-mono" style="background:none; border:none; font-size:10px; letter-spacing:0.12em; color:var(--ink-secondary); text-transform:uppercase; cursor:pointer; text-decoration:underline;" onclick="backToMainSignIn()">Change Email</button>
+      <!-- Step 2: Mandatory Firebase Email Verification Screen -->
+      <div id="signin-step-verify" class="signin-step is-hidden">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <span class="font-mono" style="font-size:10px; letter-spacing:0.18em; color:var(--accent-best); text-transform:uppercase;">EMAIL VERIFICATION REQUIRED</span>
         </div>
 
-        <h2 class="font-display" style="font-size:24px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
-          Enter 6-digit code
+        <h2 class="font-display" style="font-size:24px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:8px;">
+          Verify your email
         </h2>
-        <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55;">
-          We sent a verification code to <strong id="otp-target-email" style="color:var(--ink-primary); font-weight:500;"></strong>.
+        <p style="font-size:13px; color:var(--ink-secondary); line-height:1.6; margin-bottom:18px;">
+          We sent a verification link to <strong id="verify-target-email" style="color:var(--ink-primary); font-weight:500;"></strong>. Open your inbox (and spam folder), click the link, then press the button below.
         </p>
 
-        <form onsubmit="verifyOTPAndEnter(event)" novalidate>
-          <div class="otp-row" id="otp-inputs">
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 1" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 2" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 3" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 4" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 5" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-box" aria-label="Digit 6" />
-          </div>
+        <div id="signin-error-verify" class="signin-error" style="margin-bottom:12px;"></div>
 
-          <div id="signin-error-otp" class="signin-error" style="margin-bottom:12px;"></div>
-
-          <button type="submit" class="btn-primary" data-reticle="OPEN" style="width:100%;">
-            Verify &amp; Enter Archive
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" id="btn-check-verified" class="btn-primary" data-reticle="SYNC" style="width:100%;" onclick="checkEmailVerificationStatus()">
+            I've Verified &mdash; Check Status
           </button>
-        </form>
-
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
-          <span class="font-mono" style="font-size:10px; letter-spacing:0.12em; color:var(--ink-muted); text-transform:uppercase;">DID NOT RECEIVE IT?</span>
-          <button type="button" id="resend-otp-btn" class="btn-hairline" style="height:30px; padding:0 12px; font-size:10px;" onclick="resendOTPCode()" disabled>
-            Resend in 30s
+          <button type="button" id="resend-verify-btn" class="btn-hairline" style="width:100%; height:38px;" onclick="resendVerificationLink()">
+            Resend Verification Email
           </button>
         </div>
 
-        <!-- Simulated Inbox Preview for Local Testing -->
-        <div class="inbox-preview">
-          <div>
-            <span class="font-mono" style="display:block; font-size:9px; letter-spacing:0.16em; color:var(--accent-best); text-transform:uppercase; margin-bottom:2px;">SIMULATED INBOX PREVIEW</span>
-            <span class="font-mono" style="font-size:14px; letter-spacing:0.22em; color:var(--ink-primary);" id="simulated-otp-code">000000</span>
-          </div>
-          <button type="button" class="btn-hairline" style="height:30px; padding:0 10px; font-size:10px; border-color:var(--accent-best-border); color:var(--accent-best);" onclick="autoFillSimulatedOTP()">
-            Copy / Fill
+        <div style="margin-top:16px; text-align:center;">
+          <button type="button" class="font-mono" style="background:none; border:none; font-size:10px; letter-spacing:0.14em; color:var(--ink-secondary); text-transform:uppercase; cursor:pointer; text-decoration:underline;" onclick="signOutToView()">
+            Sign Out / Use Different Email
           </button>
         </div>
       </div>
 
-      <!-- Step 3: Google Pre-Verified Profile Confirmation -->
+      <!-- Step 3: First-Time Google Profile Confirmation -->
       <div id="signin-step-google" class="signin-step is-hidden">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-          <span class="verified-badge">GOOGLE PRE-VERIFIED</span>
-          <button type="button" class="font-mono" style="background:none; border:none; font-size:10px; letter-spacing:0.12em; color:var(--ink-secondary); text-transform:uppercase; cursor:pointer; text-decoration:underline;" onclick="backToMainSignIn()">Back</button>
+          <span class="verified-badge">GOOGLE VERIFIED</span>
+          <button type="button" class="font-mono" style="background:none; border:none; font-size:10px; letter-spacing:0.12em; color:var(--ink-secondary); text-transform:uppercase; cursor:pointer; text-decoration:underline;" onclick="signOutToView()">Sign Out</button>
         </div>
 
         <h2 class="font-display" style="font-size:24px; font-weight:500; letter-spacing:-0.03em; line-height:1.15; margin-bottom:6px;">
-          Confirm Google profile
+          Personalize your archive
         </h2>
         <p style="font-size:13px; color:var(--ink-secondary); line-height:1.55; margin-bottom:18px;">
-          Your Google account is already email-verified. Confirm how you want your name to appear in your 2026 Wrap.
+          Confirm how you want your name and nickname to appear in your 2026 Annual Wrap.
         </p>
 
-        <form onsubmit="completeGoogleVerifiedSignIn(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <form onsubmit="completeGoogleProfileStep(event)" style="display:flex; flex-direction:column; gap:10px;">
           <input type="text" id="google-fullname" class="signin-input" placeholder="Full Name *" required />
           <input type="text" id="google-nickname" class="signin-input" placeholder="Nickname (optional)" />
-          <input type="email" id="google-email" class="signin-input" placeholder="Verified Gmail *" value="archive.user@gmail.com" required />
           <button type="submit" class="btn-primary" data-reticle="OPEN" style="width:100%; margin-top:4px;">
             Enter Verified Archive
           </button>
@@ -2274,13 +2317,41 @@
   <!-- STATUS TOAST PILL -->
   <div id="toast-pill" role="status" aria-live="polite"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      updateProfile,
+      onAuthStateChanged,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
     /* =========================================================
-       DEVELOPER SITE CONFIG & CLEAN-SLATE 2026 ARCHIVE STORAGE
+       FIREBASE CONFIGURATION (PROJECT: dayglow-f3712)
+    ========================================================= */
+    const firebaseConfig = {
+      apiKey: "AIzaSyAFvTZhoYySta0cQlHBQjrZCIOaNYwIWew",
+      authDomain: "dayglow-f3712.firebaseapp.com",
+      projectId: "dayglow-f3712",
+      storageBucket: "dayglow-f3712.firebasestorage.app",
+      messagingSenderId: "731562156603",
+      appId: "1:731562156603:web:cf834ec6793e7e34bcf21e",
+      measurementId: "G-QHB4W53S3Y"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+
+    /* =========================================================
+       DEVELOPER SITE CONFIG & PER-USER 2026 ARCHIVE STORAGE
     ========================================================= */
     const SITE_CONFIG = { season: 'winter' };
-    const STORAGE_KEY = 'dayglow_2026_archive_v3';
-    const ACCOUNT_KEY = 'dayglow_2026_account_v3';
     const NOW_DATE = new Date();
     const ARCHIVE_YEAR = NOW_DATE.getFullYear();
     const TODAY_KEY = `${ARCHIVE_YEAR}-${String(NOW_DATE.getMonth() + 1).padStart(2, '0')}-${String(NOW_DATE.getDate()).padStart(2, '0')}`;
@@ -2293,10 +2364,11 @@
     const MONTH_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 
     /* =========================================================
-       APPLICATION STATE (CLEAN SLATE FOR NEW VERIFIED USERS)
+       APPLICATION STATE (UID-ISOLATED, CLEAN SLATE FOR NEW USERS)
     ========================================================= */
-    let entries = loadEntries();
-    let account = loadAccount();
+    let currentUid = null;
+    let entries = {};
+    let account = { fullName: '', nickname: '', email: '', provider: '', verified: false, verifiedAt: '' };
     let currentMonth = NOW_DATE.getMonth();
     let selectedDate = TODAY_KEY;
     let reminderEnabled = true;
@@ -2305,17 +2377,24 @@
     let resetConfirmPending = false;
     let resetConfirmTimer = null;
 
-    // Anti-Bot & Email OTP Verification State
+    // Anti-Bot & Email Verification Resend State
     let humanVerified = false;
     let humanVerifying = false;
-    let pendingAuth = { fullName: '', nickname: '', email: '' };
-    let activeOTPCode = '';
     let resendSeconds = 0;
     let resendInterval = null;
 
-    function loadEntries() {
+    function archiveStorageKey(uid) {
+      return `dayglow_2026_archive_${uid}`;
+    }
+
+    function profileStorageKey(uid) {
+      return `dayglow_2026_profile_${uid}`;
+    }
+
+    function loadUserEntries(uid) {
+      if (!uid) return {};
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(archiveStorageKey(uid));
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') return parsed;
@@ -2325,22 +2404,25 @@
     }
 
     function saveEntries() {
+      if (!currentUid) return;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        localStorage.setItem(archiveStorageKey(currentUid), JSON.stringify(entries));
       } catch (_) {}
     }
 
-    function loadAccount() {
+    function loadUserProfile(uid) {
+      if (!uid) return null;
       try {
-        const raw = localStorage.getItem(ACCOUNT_KEY);
+        const raw = localStorage.getItem(profileStorageKey(uid));
         if (raw) return JSON.parse(raw);
       } catch (_) {}
-      return { fullName: '', nickname: '', email: '', provider: '', verified: false, verifiedAt: '' };
+      return null;
     }
 
     function saveAccount() {
+      if (!currentUid) return;
       try {
-        localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+        localStorage.setItem(profileStorageKey(currentUid), JSON.stringify(account));
       } catch (_) {}
     }
 
@@ -2364,7 +2446,7 @@
       el.textContent = msg;
       el.classList.add('is-visible');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2300);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2500);
     }
 
     function scrollToSection(sel) {
@@ -2373,8 +2455,32 @@
     }
 
     /* =========================================================
-       MANDATORY EMAIL VERIFICATION & ANTI-BOT GATE
+       FIREBASE AUTHENTICATION & MANDATORY EMAIL VERIFICATION
     ========================================================= */
+    function formatFirebaseError(err) {
+      const code = err?.code || '';
+      switch (code) {
+        case 'auth/email-already-in-use':
+          return 'THIS EMAIL IS ALREADY REGISTERED. SWITCH TO SIGN IN.';
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+          return 'INVALID EMAIL OR PASSWORD. PLEASE TRY AGAIN.';
+        case 'auth/invalid-email':
+          return 'ENTER A VALID EMAIL ADDRESS.';
+        case 'auth/weak-password':
+          return 'PASSWORD MUST BE AT LEAST 6 CHARACTERS.';
+        case 'auth/popup-closed-by-user':
+          return 'GOOGLE SIGN-IN POPUP WAS CLOSED BEFORE COMPLETING.';
+        case 'auth/unauthorized-domain':
+          return 'DOMAIN NOT AUTHORIZED. ADD THIS DOMAIN IN FIREBASE AUTH > SETTINGS > AUTHORIZED DOMAINS.';
+        case 'auth/too-many-requests':
+          return 'TOO MANY ATTEMPTS. WAIT A MOMENT AND TRY AGAIN.';
+        default:
+          return (err?.message || 'AUTHENTICATION FAILED.').toUpperCase();
+      }
+    }
+
     function showStepError(id, msg) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -2385,6 +2491,21 @@
         el.textContent = msg;
         el.classList.add('is-visible');
       }
+    }
+
+    function switchAuthTab(mode) {
+      const isSignIn = mode === 'signin';
+      document.getElementById('tab-btn-signin')?.classList.toggle('is-active', isSignIn);
+      document.getElementById('tab-btn-signup')?.classList.toggle('is-active', !isSignIn);
+      document.getElementById('tab-btn-signin')?.setAttribute('aria-selected', String(isSignIn));
+      document.getElementById('tab-btn-signup')?.setAttribute('aria-selected', String(!isSignIn));
+      const pIn = document.getElementById('tab-panel-signin');
+      const pUp = document.getElementById('tab-panel-signup');
+      if (pIn) pIn.style.display = isSignIn ? 'block' : 'none';
+      if (pUp) pUp.style.display = isSignIn ? 'none' : 'block';
+      showStepError('signin-error-login', '');
+      showStepError('signin-error-step1', '');
+      showStepError('signin-error-google', '');
     }
 
     function triggerHumanCheck() {
@@ -2428,17 +2549,17 @@
       }
     }
 
-    function generateOTPCode() {
-      activeOTPCode = String(Math.floor(100000 + Math.random() * 900000));
-      const preview = document.getElementById('simulated-otp-code');
-      if (preview) preview.textContent = activeOTPCode;
-      startResendTimer();
+    function showSignInStep(stepId) {
+      ['signin-step-main', 'signin-step-verify', 'signin-step-google'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('is-hidden', id !== stepId);
+      });
     }
 
-    function startResendTimer() {
+    function startResendCooldown() {
       clearInterval(resendInterval);
       resendSeconds = 30;
-      const btn = document.getElementById('resend-otp-btn');
+      const btn = document.getElementById('resend-verify-btn');
       if (btn) {
         btn.disabled = true;
         btn.textContent = `Resend in ${resendSeconds}s`;
@@ -2449,16 +2570,35 @@
         if (resendSeconds <= 0) {
           clearInterval(resendInterval);
           btn.disabled = false;
-          btn.textContent = 'Resend Code';
+          btn.textContent = 'Resend Verification Email';
         } else {
           btn.textContent = `Resend in ${resendSeconds}s`;
         }
       }, 1000);
     }
 
-    function handleSendVerificationCode(event) {
+    async function handleEmailSignIn(event) {
       event.preventDefault();
-      // Honeypot bot check
+      const email = document.getElementById('login-email')?.value?.trim() || '';
+      const password = document.getElementById('login-password')?.value || '';
+      if (!email || !password) {
+        showStepError('signin-error-login', 'ENTER BOTH EMAIL AND PASSWORD.');
+        return;
+      }
+      showStepError('signin-error-login', '');
+      const btn = document.getElementById('btn-login-submit');
+      if (btn) { btn.disabled = true; btn.textContent = 'Signing In...'; }
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        showStepError('signin-error-login', formatFirebaseError(err));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Sign In to Archive'; }
+      }
+    }
+
+    async function handleCreateAccount(event) {
+      event.preventDefault();
       const hp = document.getElementById('hp-website')?.value || '';
       if (hp.trim().length > 0) {
         showStepError('signin-error-step1', 'AUTOMATED SUBMISSION BLOCKED.');
@@ -2489,121 +2629,128 @@
       }
 
       showStepError('signin-error-step1', '');
-      pendingAuth = { fullName, nickname: nickname || fullName.split(' ')[0], email };
-      document.getElementById('otp-target-email').textContent = email;
+      const btn = document.getElementById('btn-signup-submit');
+      if (btn) { btn.disabled = true; btn.textContent = 'Creating Account...'; }
 
-      generateOTPCode();
-      clearOTPInputs();
-      showStepError('signin-error-otp', '');
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const user = cred.user;
+        await updateProfile(user, { displayName: fullName });
+        // Save initial profile namespaced by uid
+        const initialProfile = {
+          fullName,
+          nickname: nickname || fullName.split(' ')[0],
+          email: user.email || email,
+          provider: 'email',
+          verified: false,
+          verifiedAt: ''
+        };
+        try {
+          localStorage.setItem(profileStorageKey(user.uid), JSON.stringify(initialProfile));
+        } catch (_) {}
 
-      document.getElementById('signin-step-main')?.classList.add('is-hidden');
-      document.getElementById('signin-step-google')?.classList.add('is-hidden');
-      document.getElementById('signin-step-otp')?.classList.remove('is-hidden');
-      setTimeout(() => document.querySelector('#otp-inputs .otp-box')?.focus(), 60);
-      showToast('VERIFICATION CODE SENT');
-    }
-
-    function resendOTPCode() {
-      if (resendSeconds > 0) return;
-      generateOTPCode();
-      clearOTPInputs();
-      showStepError('signin-error-otp', '');
-      showToast('FRESH 6-DIGIT CODE GENERATED');
-    }
-
-    function clearOTPInputs() {
-      document.querySelectorAll('#otp-inputs .otp-box').forEach((inp) => { inp.value = ''; });
-    }
-
-    function autoFillSimulatedOTP() {
-      const boxes = document.querySelectorAll('#otp-inputs .otp-box');
-      activeOTPCode.split('').forEach((digit, idx) => {
-        if (boxes[idx]) boxes[idx].value = digit;
-      });
-      showStepError('signin-error-otp', '');
-      if (boxes[5]) boxes[5].focus();
-    }
-
-    function initOTPInputs() {
-      const boxes = Array.from(document.querySelectorAll('#otp-inputs .otp-box'));
-      boxes.forEach((box, idx) => {
-        box.addEventListener('input', (e) => {
-          const val = e.target.value.replace(/\D/g, '');
-          e.target.value = val.slice(0, 1);
-          if (e.target.value && idx < boxes.length - 1) {
-            boxes[idx + 1].focus();
-          }
-        });
-        box.addEventListener('keydown', (e) => {
-          if (e.key === 'Backspace' && !box.value && idx > 0) {
-            boxes[idx - 1].focus();
-          }
-        });
-        box.addEventListener('paste', (e) => {
-          e.preventDefault();
-          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
-          pasted.split('').forEach((ch, i) => {
-            if (boxes[i]) boxes[i].value = ch;
-          });
-          const focusIdx = Math.min(pasted.length, boxes.length - 1);
-          boxes[focusIdx]?.focus();
-        });
-      });
-    }
-
-    function verifyOTPAndEnter(event) {
-      event.preventDefault();
-      const boxes = Array.from(document.querySelectorAll('#otp-inputs .otp-box'));
-      const entered = boxes.map((b) => b.value.trim()).join('');
-      if (entered.length < 6) {
-        showStepError('signin-error-otp', 'ENTER ALL 6 DIGITS FROM YOUR EMAIL.');
-        return;
+        await sendEmailVerification(user);
+        startResendCooldown();
+        showToast('VERIFICATION EMAIL SENT');
+      } catch (err) {
+        showStepError('signin-error-step1', formatFirebaseError(err));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Create Verified Account'; }
       }
-      if (entered !== activeOTPCode) {
-        showStepError('signin-error-otp', 'INCORRECT CODE. CHECK YOUR INBOX OR RESEND.');
-        return;
+    }
+
+    async function handleGoogleSignIn() {
+      showStepError('signin-error-google', '');
+      const btn = document.getElementById('btn-google-signin');
+      if (btn) btn.disabled = true;
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        showStepError('signin-error-google', formatFirebaseError(err));
+      } finally {
+        if (btn) btn.disabled = false;
       }
-      showStepError('signin-error-otp', '');
-      clearInterval(resendInterval);
-      completeVerifiedSignIn('email', pendingAuth.fullName, pendingAuth.nickname, pendingAuth.email);
     }
 
-    function openGoogleVerifiedStep() {
-      const preFull = document.getElementById('signin-fullname')?.value?.trim() || account.fullName || '';
-      const preNick = document.getElementById('signin-nickname')?.value?.trim() || account.nickname || '';
-      const preEmail = document.getElementById('signin-email')?.value?.trim() || account.email || 'archive.user@gmail.com';
-      if (document.getElementById('google-fullname')) document.getElementById('google-fullname').value = preFull;
-      if (document.getElementById('google-nickname')) document.getElementById('google-nickname').value = preNick;
-      if (document.getElementById('google-email')) document.getElementById('google-email').value = preEmail;
-
-      document.getElementById('signin-step-main')?.classList.add('is-hidden');
-      document.getElementById('signin-step-otp')?.classList.add('is-hidden');
-      document.getElementById('signin-step-google')?.classList.remove('is-hidden');
-      setTimeout(() => document.getElementById('google-fullname')?.focus(), 60);
+    async function checkEmailVerificationStatus() {
+      const user = auth.currentUser;
+      if (!user) return;
+      showStepError('signin-error-verify', '');
+      const btn = document.getElementById('btn-check-verified');
+      if (btn) { btn.disabled = true; btn.textContent = 'Checking Status...'; }
+      try {
+        await user.reload();
+        if (auth.currentUser?.emailVerified) {
+          enterVerifiedApp(auth.currentUser);
+        } else {
+          showStepError('signin-error-verify', 'EMAIL NOT VERIFIED YET. CLICK THE LINK IN YOUR INBOX FIRST.');
+        }
+      } catch (err) {
+        showStepError('signin-error-verify', formatFirebaseError(err));
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "I've Verified — Check Status"; }
+      }
     }
 
-    function completeGoogleVerifiedSignIn(event) {
+    async function resendVerificationLink() {
+      const user = auth.currentUser;
+      if (!user || resendSeconds > 0) return;
+      showStepError('signin-error-verify', '');
+      try {
+        await sendEmailVerification(user);
+        startResendCooldown();
+        showToast('VERIFICATION EMAIL RESENT');
+      } catch (err) {
+        showStepError('signin-error-verify', formatFirebaseError(err));
+      }
+    }
+
+    function completeGoogleProfileStep(event) {
       event.preventDefault();
-      const fullName = document.getElementById('google-fullname')?.value?.trim() || '';
-      const nickname = document.getElementById('google-nickname')?.value?.trim() || '';
-      const email = document.getElementById('google-email')?.value?.trim() || '';
-      if (!fullName || !email) return;
-      completeVerifiedSignIn('google', fullName, nickname || fullName.split(' ')[0], email);
-    }
-
-    function completeVerifiedSignIn(provider, fullName, nickname, email) {
-      const cleanFull = fullName.trim();
-      const cleanNick = (nickname || '').trim() || cleanFull.split(' ')[0];
+      const user = auth.currentUser;
+      if (!user) return;
+      const fullName = document.getElementById('google-fullname')?.value?.trim() || user.displayName || 'Member';
+      const nickname = document.getElementById('google-nickname')?.value?.trim() || fullName.split(' ')[0];
+      currentUid = user.uid;
       account = {
-        fullName: cleanFull,
-        nickname: cleanNick,
-        email: email.trim(),
-        provider,
+        fullName,
+        nickname,
+        email: user.email || '',
+        provider: 'google',
         verified: true,
         verifiedAt: new Date().toISOString()
       };
       saveAccount();
+      enterVerifiedApp(user);
+    }
+
+    function enterVerifiedApp(user) {
+      currentUid = user.uid;
+      const storedProfile = loadUserProfile(user.uid);
+      const fallbackFull = user.displayName || (user.email ? user.email.split('@')[0] : 'Member');
+      const providerId = user.providerData?.[0]?.providerId === 'google.com' ? 'google' : 'email';
+
+      account = storedProfile
+        ? { ...storedProfile, email: user.email || storedProfile.email, verified: true }
+        : {
+            fullName: fallbackFull,
+            nickname: fallbackFull.split(' ')[0],
+            email: user.email || '',
+            provider: providerId,
+            verified: true,
+            verifiedAt: new Date().toISOString()
+          };
+
+      saveAccount();
+      entries = loadUserEntries(user.uid);
+      currentMonth = NOW_DATE.getMonth();
+      selectedDate = TODAY_KEY;
+      const sel = document.getElementById('month-select');
+      if (sel) sel.value = String(currentMonth);
+
       renderAccountUI();
+      renderCalendar();
+      renderStudio();
       updateAllViews();
 
       const signin = document.getElementById('signin-view');
@@ -2612,22 +2759,18 @@
       if (shell) shell.classList.remove('is-hidden');
       document.body.classList.remove('is-signin-open');
       window.scrollTo({ top: 0, behavior: 'instant' });
-      showToast(`EMAIL VERIFIED — WELCOME, ${cleanNick.toUpperCase()}`);
+      showToast(`WELCOME, ${(account.nickname || account.fullName).toUpperCase()}`);
     }
 
-    function backToMainSignIn() {
+    async function signOutToView() {
       clearInterval(resendInterval);
-      document.getElementById('signin-step-otp')?.classList.add('is-hidden');
-      document.getElementById('signin-step-google')?.classList.add('is-hidden');
-      document.getElementById('signin-step-main')?.classList.remove('is-hidden');
-      showStepError('signin-error-step1', '');
-      showStepError('signin-error-otp', '');
-    }
-
-    function signOutToView() {
-      backToMainSignIn();
+      try {
+        await signOut(auth);
+      } catch (_) {}
+      currentUid = null;
+      entries = {};
       resetHumanCheck();
-      clearOTPInputs();
+      showSignInStep('signin-step-main');
       const signin = document.getElementById('signin-view');
       const shell = document.getElementById('app-shell');
       if (shell) shell.classList.add('is-hidden');
@@ -2636,6 +2779,47 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
       showToast('SIGNED OUT OF ARCHIVE');
     }
+
+    // Listen to Firebase Auth state on load & changes
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        currentUid = null;
+        entries = {};
+        showSignInStep('signin-step-main');
+        document.getElementById('app-shell')?.classList.add('is-hidden');
+        document.getElementById('signin-view')?.classList.remove('is-hidden');
+        document.body.classList.add('is-signin-open');
+        return;
+      }
+
+      if (!user.emailVerified) {
+        const emailTarget = document.getElementById('verify-target-email');
+        if (emailTarget) emailTarget.textContent = user.email || 'your email';
+        showStepError('signin-error-verify', '');
+        showSignInStep('signin-step-verify');
+        document.getElementById('app-shell')?.classList.add('is-hidden');
+        document.getElementById('signin-view')?.classList.remove('is-hidden');
+        document.body.classList.add('is-signin-open');
+        return;
+      }
+
+      // Check if first-time Google Sign-In needs 1-step personalization
+      const isGoogle = user.providerData?.some((p) => p.providerId === 'google.com');
+      const existingProfile = loadUserProfile(user.uid);
+      if (isGoogle && !existingProfile) {
+        const gFull = document.getElementById('google-fullname');
+        const gNick = document.getElementById('google-nickname');
+        if (gFull) gFull.value = user.displayName || '';
+        if (gNick) gNick.value = (user.displayName || '').split(' ')[0] || '';
+        showSignInStep('signin-step-google');
+        document.getElementById('app-shell')?.classList.add('is-hidden');
+        document.getElementById('signin-view')?.classList.remove('is-hidden');
+        document.body.classList.add('is-signin-open');
+        return;
+      }
+
+      enterVerifiedApp(user);
+    });
 
     function saveInlineProfile() {
       const fullName = document.getElementById('edit-fullname')?.value?.trim() || '';
@@ -3765,11 +3949,43 @@
     }
 
     /* =========================================================
-       BOOTSTRAP
+       EXPOSE HANDLERS TO WINDOW (MODULE SCOPE) & BOOTSTRAP
     ========================================================= */
+    Object.assign(window, {
+      switchAuthTab,
+      triggerHumanCheck,
+      handleEmailSignIn,
+      handleCreateAccount,
+      handleGoogleSignIn,
+      checkEmailVerificationStatus,
+      resendVerificationLink,
+      completeGoogleProfileStep,
+      signOutToView,
+      scrollToSection,
+      openAccountModal,
+      closeAccountModal,
+      setTodayMood,
+      onTodayNoteInput,
+      jumpToToday,
+      changeMonth,
+      onMonthSelectChange,
+      setSelectedMood,
+      onNoteInput,
+      togglePinMemory,
+      jumpToCoreMemory,
+      replayFeedSequence,
+      toggleReminder,
+      onReminderTimeChange,
+      quickMarkToday,
+      copyRecapSpecimen,
+      saveInlineProfile,
+      exportBackupJSON,
+      restoreBackupJSON,
+      handleResetArchiveClick
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
       initStaticSVGs();
-      initOTPInputs();
       initMonthSelect();
       updateLiveDateAndClock();
       setInterval(updateLiveDateAndClock, 1000);
